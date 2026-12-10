@@ -42,20 +42,35 @@ class Wob:
         return (p[0] + self.r.uniform(-a, a), p[1] + self.r.uniform(-a, a))
 
     def path(self, pts, closed=False, a=1.6):
-        pts = [self.pt(p, a * 0.5) for p in pts]
+        """Smooth curve through the points (Catmull-Rom as cubic Bezier)
+        with a very small hand-drawn wobble. No straight jagged segments."""
+        pts = [self.pt(p, a * 0.3) for p in pts]
+        n = len(pts)
+        if closed:
+            P = lambda i: pts[i % n]
+        else:
+            P = lambda i: pts[max(0, min(n - 1, i))]
         d = [f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"]
-        seq = pts + ([pts[0]] if closed else [])
-        for i in range(1, len(seq)):
-            x0, y0 = seq[i - 1]
-            x1, y1 = seq[i]
-            cx, cy = self.pt(((x0 + x1) / 2, (y0 + y1) / 2), a)
-            d.append(f"Q{cx:.1f} {cy:.1f} {x1:.1f} {y1:.1f}")
+        for i in range(n if closed else n - 1):
+            p0, p1, p2, p3 = P(i - 1), P(i), P(i + 1), P(i + 2)
+            c1 = (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6)
+            c2 = (p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6)
+            d.append(f"C{c1[0]:.1f} {c1[1]:.1f} {c2[0]:.1f} {c2[1]:.1f} {p2[0]:.1f} {p2[1]:.1f}")
         if closed:
             d.append("Z")
         return " ".join(d)
 
 
-def ell_pts(c, rx, ry, n=14, rot=0.0):
+def _poly(self, pts, a=1.2):
+    """Straight edges with real corners (hats, sword, apron), tiny wobble."""
+    pts = [self.pt(p, a * 0.3) for p in pts]
+    return "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts) + " Z"
+
+
+Wob.poly = _poly
+
+
+def ell_pts(c, rx, ry, n=20, rot=0.0):
     out = []
     cr, sr = math.cos(rot), math.sin(rot)
     for i in range(n):
@@ -65,12 +80,13 @@ def ell_pts(c, rx, ry, n=14, rot=0.0):
     return out
 
 
-def shape(w, pts, fill, off=(2.5, 2.5), a=1.6, lw=LINE_W):
+def shape(w, pts, fill, off=(2.5, 2.5), a=1.6, lw=LINE_W, crisp=False):
     shifted = [(x + off[0], y + off[1]) for x, y in pts]
+    P = (lambda q, aa: w.poly(q, aa)) if crisp else (lambda q, aa: w.path(q, True, aa))
     s = ""
     if fill:
-        s += f'<path d="{w.path(shifted, True, a)}" fill="{fill}"/>'
-    s += (f'<path d="{w.path(pts, True, a)}" fill="none" stroke="{INK}" stroke-width="{lw}" '
+        s += f'<path d="{P(shifted, a)}" fill="{fill}"/>'
+    s += (f'<path d="{P(pts, a)}" fill="none" stroke="{INK}" stroke-width="{lw}" '
           f'stroke-linecap="round" stroke-linejoin="round"/>')
     return s
 
@@ -82,7 +98,7 @@ def ink(w, pts, lw=LINE_W, color=INK, a=1.4):
 
 def head(w, c, rx=22, ry=26):
     """Blank white oval head. No face, ever."""
-    return shape(w, ell_pts(c, rx, ry, 12), WHITE, off=(1.5, 1.5), a=1.2)
+    return shape(w, ell_pts(c, rx, ry, 16), WHITE, off=(1.5, 1.5), a=1.2)
 
 
 # ---------- emotion marks (drawn around the head, no face) ----------
@@ -132,22 +148,22 @@ def viko(expr="neutral", sword=True, pose="stand", hat_drop=0, seed=100):
     o.append(ink(w, [(160, 730), (138, 734)], 5, BOOT))
     o.append(ink(w, [(208, 730), (232, 734)], 5, BOOT))
     if sword and pose == "stand":
-        o.append(shape(w, [(262, 360), (274, 356), (292, 560), (278, 566)], WOOD, lw=3))
+        o.append(shape(w, [(262, 360), (274, 356), (292, 560), (278, 566)], WOOD, lw=3, crisp=True))
         o.append(ink(w, [(250, 372), (290, 360)], 5))
-    o.append(shape(w, ell_pts((184, 380), 54, 190, 18), MUSTARD, a=2.0))
+    o.append(shape(w, ell_pts((184, 380), 54, 190, 28), MUSTARD, a=2.0))
     o.append(ink(w, [(140, 270), (104, 360), (96, 430)]))
     if pose == "stand":
         o.append(ink(w, [(228, 270), (258, 350), (268, 372)]))
     else:
         o.append(ink(w, [(228, 270), (270, 214), (296, 140)]))
         if sword:
-            o.append(shape(w, [(288, 134), (302, 134), (314, -60), (296, -60)], WOOD, lw=3))
+            o.append(shape(w, [(288, 134), (302, 134), (314, -60), (296, -60)], WOOD, lw=3, crisp=True))
             o.append(ink(w, [(270, 128), (316, 124)], 5))
     o.append(ink(w, [(182, 178), (182, 196)], 3))
     o.append(head(w, (hx + 2, hy + 18), 21, 26))
     d = hat_drop
-    o.append(shape(w, [(120, 112 + d), (132, 52 + d), (190, 42 + d), (236, 54 + d), (240, 112 + d)], BLUE, a=1.8))
-    o.append(shape(w, [(66, 124 + d), (130, 110 + d), (200, 108 + d), (270, 114 + d), (316, 126 + d), (250, 136 + d), (120, 136 + d)], BLUE, a=1.8))
+    o.append(shape(w, [(120, 112 + d), (132, 52 + d), (190, 42 + d), (236, 54 + d), (240, 112 + d)], BLUE, a=1.8, crisp=True))
+    o.append(shape(w, [(66, 124 + d), (130, 110 + d), (200, 108 + d), (270, 114 + d), (316, 126 + d), (250, 136 + d), (120, 136 + d)], BLUE, a=1.8, crisp=True))
     o.append(ink(w, [(124, 104 + d), (182, 98 + d), (238, 104 + d)], 5, MUSTARD, 1.0))
     o.append(marks(w, expr, hx + 2, hy + 18, 26))
     return "".join(o)
@@ -165,8 +181,8 @@ def zago(expr="neutral", seed=200):
     o.append(ink(w, [(222, 238), (252, 296), (262, 340)]))
     o.append(ink(w, [(172, 184), (172, 204)], 3))
     o.append(head(w, (172, 160), 24, 28))
-    o.append(shape(w, [(128, 124), (146, 70), (176, 44), (212, 36), (204, 62), (222, 124)], BLACK, a=1.6))
-    o.append(shape(w, [(86, 128), (130, 116), (176, 114), (224, 118), (262, 130), (216, 142), (130, 142)], BLACK, a=1.6))
+    o.append(shape(w, [(128, 124), (146, 70), (176, 44), (212, 36), (204, 62), (222, 124)], BLACK, a=1.6, crisp=True))
+    o.append(shape(w, [(86, 128), (130, 116), (176, 114), (224, 118), (262, 130), (216, 142), (130, 142)], BLACK, a=1.6, crisp=True))
     o.append(ink(w, [(132, 110), (176, 106), (218, 110)], 5, MAGENTA, 1.0))
     o.append(marks(w, expr, 172, 160, 28))
     return "".join(o)
@@ -178,8 +194,8 @@ def baker(seed=300):
     w = Wob(seed)
     o = []
     o.append(ink(w, [(150, 360), (146, 420)])); o.append(ink(w, [(190, 360), (194, 420)]))
-    o.append(shape(w, ell_pts((170, 300), 70, 78, 16), BRICK, a=2.0))
-    o.append(shape(w, [(120, 310), (220, 310), (214, 370), (126, 370)], WHITE, a=1.4))
+    o.append(shape(w, ell_pts((170, 300), 70, 78, 24), BRICK, a=2.0))
+    o.append(shape(w, [(120, 310), (220, 310), (214, 370), (126, 370)], WHITE, a=1.4, crisp=True))
     o.append(ink(w, [(110, 250), (68, 300), (74, 340)]))
     o.append(ink(w, [(230, 250), (270, 276), (300, 262)]))
     o.append(shape(w, ell_pts((318, 254), 30, 11, 10, -0.25), "#D9A25F", a=1.0, lw=3))
@@ -193,7 +209,7 @@ def barber(seed=400):
     w = Wob(seed)
     o = []
     o.append(ink(w, [(150, 470), (146, 560)])); o.append(ink(w, [(176, 470), (182, 560)]))
-    o.append(shape(w, ell_pts((164, 330), 42, 150, 16), GREEN, a=1.8))
+    o.append(shape(w, ell_pts((164, 330), 42, 150, 26), GREEN, a=1.8))
     for y in (230, 280, 330, 380):
         o.append(ink(w, [(128, y), (200, y)], 3.2, WHITE, 0.8))
     o.append(ink(w, [(128, 220), (96, 300), (94, 366)]))
@@ -209,7 +225,7 @@ def kid(color, seed):
     w = Wob(seed)
     o = []
     o.append(ink(w, [(48, 130), (44, 176)], 3)); o.append(ink(w, [(62, 130), (66, 176)], 3))
-    o.append(shape(w, ell_pts((55, 100), 20, 38, 12), color, a=1.2, lw=3))
+    o.append(shape(w, ell_pts((55, 100), 20, 38, 18), color, a=1.2, lw=3))
     o.append(ink(w, [(38, 84), (12, 124)], 3)); o.append(ink(w, [(72, 84), (98, 124)], 3))
     o.append(head(w, (55, 48), 16, 19))
     return "".join(o)
