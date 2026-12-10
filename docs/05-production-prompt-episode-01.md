@@ -57,9 +57,26 @@
 | نمونه‌ی راه رفتن ویکو | `art/reference/walk-test.mp4` |
 | اسکریپت‌های SVG پیشین | `tools/make_characters.py` و `tools/make_scenes.py` |
 
-### کمبودها که باید خودت بسازی (SVG تخت، همان سبک، بدون نوشته)
+### نقشه‌ی صحنه‌ها به پس‌زمینه‌ها (همه در `art/episode-01/backgrounds/`)
 
-شب طوفانی با خانه‌ی کوچک و برق، پنجره‌ی باز با پرده و شمع، زمینه‌ی روزنامه‌ای سیاه‌وسفید برای فلش‌بک (با یک رنگ قرمز)، میدان بی‌رنگ خاکستری (رنگ‌زدایی از میدان موجود)، **خط سفید صاف** و ضخیم، دنیای بعد از خط با رنگ‌های پرانرژی (تپه‌ها، دریا، آسمان راه‌راه)، چهارراه با ۲۰ تابلوی چوبی و نماد (موج، تپه‌ی شنی، کوه، غار)، نمای نزدیک تابلوی موج، سایه‌ی کلاه سیاه زاگو روی تپه. اگر با SVG سخت بود، بگو تا پرامپت Canva بدهم.
+| صحنه | پس‌زمینه‌ها و وسایل |
+|---|---|
+| ۱ | `bg-orange` (ورود کلاه)، `bg-square-top`، `bg-square-low`، `bg-square-wide`، `bg-signboard` و `bg-white-line` برای تابلو و خط |
+| ۲ | `bg-room`، `bg-room-top`؛ وسایل: `prop-backpack`، `prop-backpack-side`، `prop-rope-teapot-ladder` |
+| ۳ | `bg-backyard`، `bg-sword-shop`، `bg-square-top` (جمع بچه‌ها)؛ `square-winter`، `square-autumn`؛ وسایل: `prop-wood-sword`، `prop-silver-sword`، `prop-piggy-bank` |
+| ۴ | `storm-house`، `desk-map-candle`، `night-window`، `newsprint-floor`؛ `prop-book-candle` |
+| ۵ | `desk-map-candle`، `night-window`؛ `prop-torn-map` |
+| ۶ | `street-chase`، `bakery-stall`، `bg-square-wide`؛ `prop-cart`، `prop-bread` |
+| ۷ | `white-band-ground`، `bg-white-line`، `bg-square-wide` |
+| ۸ | `grey-square` (قبل از خط)، `beyond-band` (بعد از خط، رنگ‌ها منفجر می‌شوند) |
+| ۹ | `green-hills-road`، `crossroads-signposts`، `wave-signpost`، `hill-night` (سایه‌ی زاگو با `characters-others/zago.png`) |
+| ۱۰ | `road-patchwork`، `road-topdown`، `sunset-sea`؛ `spotlight-black`، `plain-yellow` برای کارت پند |
+
+(نام تصاویر مرحله‌ی پرامپت ۵ و ۴ بدون پیشوند `bg-` ذخیره شده‌اند. فهرست دقیق را با `ls` بگیر.)
+
+### کم‌ومانده: همین‌ها را خودت با SVG تخت بساز (کوچک)
+
+حباب‌های فکر با آیکون (تخت‌خواب گرم و جاده‌ی تاریک زیر ماه)، سایه‌ی درشت ماجراجوی افسانه‌ای (سیلوئت فلش‌بک)، تقویم‌های پرنده و تغییر فصل، تکه‌های ریز نقشه‌ی پرنده، جوهرِ پدیدارشونده روی تکه‌نقشه، شعله‌ی فانوس، کارت پند دست‌نویس فارسی، کارت «قسمت بعد»، جلوه‌های احساس (اشک، عرق، جرقه، «!» «؟»، خط حرکت) و انفجار رنگ. اگر چیزی در این فهرست نبود و لازم شد، با همان سبک بساز و در `notes.md` بنویس.
 
 ### ساخت کاراکتر برای حرکت
 
