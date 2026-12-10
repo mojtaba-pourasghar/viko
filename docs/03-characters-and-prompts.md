@@ -15,47 +15,47 @@
 ## ۲. پرامپت سبک پایه (ثابت)
 
 ```
-flat 2D cut-out animation style, hand-made paper-cutout look, bold saturated flat colors, simple geometric shapes, naive thin stick-like limbs, minimal shading, slightly uneven hand-cut edges, textured paper and cloth backgrounds, warm limited palette per scene, children's animated storybook feel, no photorealism, no 3D, no gradients, no glossy effects
+minimalist 2D line-and-color animation style, thin wobbly black ink outlines, stick-like limbs, bare faces made of dots and lines, big flat saturated color fields, color fill slightly offset from the outline like hand-registered cut paper, very little detail, occasional newspaper or wood texture on backgrounds, no shading, no gradients, no 3D, no photorealism
 ```
 
 **پرامپت منفی (ثابت):**
 ```
-3D render, photorealistic, anime, glossy, soft gradients, detailed shading, complex background clutter, text, watermark, logo, extra fingers, inconsistent outfit
+3D render, photorealistic, anime, glossy, soft gradients, detailed shading, rich textures on characters, complex background clutter, text, watermark, logo, inconsistent outfit
 ```
 
 ## ۳. شخصیت‌های اصلی
 
 ### ویکو
-**توضیح:** جوان ۱۹ ساله، خیلی قدبلند و لاغر، دست‌وپای باریک و خطی، شنل بلند پرچین نارنجی-زعفرانی با آستر سبزآبی، کلاه لبه‌پهن بزرگ سرمه‌ای که معمولاً کمی روی چشمش می‌افتد، شلوار قهوه‌ای تیره، چکمه‌ی کاراملی، شمشیر چوبی با رگه‌های روشن چوب. صورت ساده: دو چشم نقطه‌ای بزرگ، بینی کوچک، دهان خطی. حالت‌های اصلی: ذوق، ترس، غرور، شرمندگی.
+**توضیح:** جوان ۱۹ ساله، خیلی قدبلند و لاغر. تمام بدنش یک شنل بلند و باریک خردلی است که از شانه تا زانو می‌رسد. دست‌وپایش فقط خط‌های نازک مشکی است. سرش دایره‌ی کوچک کرمی با دو نقطه چشم و یک خط دهان است. کلاه لبه‌پهن بزرگ آبی با نوار زرد روی سر دارد و گاهی روی چشمش می‌افتد. شمشیر چوبی روشن در دست دارد. چکمه‌ها نارنجی تیره‌اند. حالت‌ها: خنثی، هیجان، ترس، غرور، شرم، مصمم، تعجب، گریه.
 
 **پرامپت:**
 ```
-Viko: a very tall, very thin young adventurer, about 19, extremely long thin stick-like arms and legs, small head, long saffron-orange pleated cape with teal lining, oversized wide-brimmed indigo hat that slightly covers his eyes, dark brown trousers, caramel boots, a simple wooden toy sword with visible light wood grain, simple face with two big dot eyes, tiny nose and a thin line mouth, expressive posture, full body, front view, neutral pose on plain background
+Viko: a very tall, very thin young adventurer, about 19. His whole body is one long narrow mustard-yellow cape from shoulders to knees, thin wobbly black ink lines for arms and legs, a small round cream head with only two dot eyes and a line mouth, an oversized wide-brimmed blue hat with a yellow band, a simple pale wooden toy sword, small orange boots. Flat colors slightly offset from the outline, no shading, minimal detail, full body, front view, plain background
 ```
 
 ### زاگو
-**توضیح:** رقیب ثابت. کوتاه‌تر و پهن‌تر از ویکو، کلاه سیاه نوک‌دار لبه‌پهن، شنل زغالی با آستر سرخابی، چکمه‌ی مشکی، لبخند کج، چشم‌های کشیده. زرنگ و بی‌صبر.
+**توضیح:** رقیب ثابت. کوتاه‌تر و پهن‌تر از ویکو. شنل بزرگ مخروطی سرخابی، کلاه سیاه لبه‌پهن با نوک خمیده و نوار سرخابی، چشم‌های کشیده و ابرو‌های کج، سبیل خطی و لبخند کج. زرنگ و بی‌صبر.
 
 **پرامپت:**
 ```
-Zago: a short, broad-shouldered rival adventurer, about 25, shorter and wider than the hero, black wide-brimmed pointed hat, charcoal cape with magenta lining, black boots, crooked smirk, narrow sly eyes, small mustache line, short thick limbs, simple flat design, full body, front view, neutral pose on plain background
+Zago: a shorter, wider rival adventurer, about 25. A wide cone-shaped magenta cape, thin wobbly black ink lines for limbs, small round cream head with slanted sly eyes, a line mustache and a crooked smirk, a black wide-brimmed hat with a bent pointed crown and a magenta band, black boots. Flat colors slightly offset from the outline, no shading, minimal detail, full body, front view, plain background
 ```
 
 ## ۴. شخصیت‌های فرعی قسمت ۱
 
 ### خانم نانوا
 ```
-The baker woman: a round, short, kind middle-aged woman in a cream apron and rolled sleeves, a bun hairstyle, rosy cheeks, holding a long loaf of bread, simple flat design
+The baker woman: a middle-aged woman, bell-shaped brick-red dress with a cream apron, thin black ink limbs, round cream head with a brown bun, dot eyes, smile line, small red cheeks, holding a loaf of bread. Flat colors, minimal detail
 ```
 
 ### سلمانی
 ```
-The barber: a thin, tall middle-aged man with a curly mustache, striped vest, holding scissors and a comb, simple flat design
+The barber: a tall thin middle-aged man, green body with cream stripes, thin black ink limbs, round cream head with a wavy line mustache and a curved brow line, holding scissors. Flat colors, minimal detail
 ```
 
 ### بچه‌های شهر
 ```
-Town kids: a group of four small children in simple patched clothes with different colored scarves, big round heads, tiny bodies, curious faces, simple flat design
+Town kids: four small children, each with a different colored triangle body (green, blue, purple, red), thin black ink limbs, round cream heads with dot eyes and a smile line. Flat colors, minimal detail
 ```
 
 ## ۵. محیط‌ها
@@ -77,13 +77,16 @@ A quiet small town, identical beige and faded orange houses, a tall clock tower 
 
 ## ۷. طراحی SVG ثابت
 
-شخصیت‌ها به‌صورت وکتور (SVG) در `assets/characters/` ساخته شده‌اند و در تمام قسمت‌ها از همین فایل‌ها استفاده می‌شود:
+شخصیت‌ها فقط با **خط و رنگ** ساخته می‌شوند: خط مشکی نازک و لرزان، دست‌وپای خطی، صورت فقط نقطه و خط، رنگ تخت که کمی از خط بیرون می‌زند. هیچ سایه، گرادیان یا جزئیات اضافه ندارند.
 
-- `viko.svg`، `viko-raise-sword.svg` و هفت حالت چهره (`viko-face-*.svg`)
+فایل‌ها در `assets/characters/`:
+- `viko.svg`، `viko-raise-sword.svg` و هشت حالت چهره (`viko-face-*.svg`: neutral، excited، scared، proud، ashamed، resolute، surprised، crying)
 - `zago.svg`
 - `baker.svg`، `barber.svg`، `town-kids.svg`
-- `character-sheet.svg` و `lineup.svg` برای مقایسه‌ی قد و ظاهر
+- `character-sheet.svg` و `lineup.svg`
 
-همه با اسکریپت `tools/make_characters.py` ساخته می‌شوند و رنگ‌ها یک‌جا در بالای آن ثابت‌اند. اگر طراحی باید عوض شود، فقط همان اسکریپت عوض می‌شود و همه‌ی فایل‌ها دوباره ساخته می‌شوند.
+همه با `tools/make_characters.py` ساخته می‌شوند و رنگ‌ها یک‌جا ثابت‌اند. اگر طراحی باید عوض شود، فقط همان اسکریپت عوض می‌شود.
 
-پرامپت‌های متنی بالا برای وقتی است که بخواهید همین شخصیت‌ها را در ابزار تصویرساز یا ویدئوساز بسازید. در آن صورت، فایل‌های SVG را به‌عنوان تصویر مرجع به ابزار بدهید.
+**نکته:** این طراحی با الهام از خط و رنگ کلیپ مرجع است، ولی شخصیت‌ها (ویکو، زاگو و بقیه) طراحی اصیل خودمان‌اند و کپی شخصیت‌های آن اثر نیستند.
+
+پرامپت‌های بالا برای وقتی است که بخواهید همین شخصیت‌ها را در ابزار تصویرساز یا ویدئوساز بسازید. در آن صورت، فایل‌های SVG را به‌عنوان تصویر مرجع به ابزار بدهید و پرامپت سبک را به این صورت بخوانید: «خط مشکی نازک لرزان، دست‌وپای خطی، رنگ تخت، بدون سایه، کم‌جزئیات».
