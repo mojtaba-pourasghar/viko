@@ -3,7 +3,7 @@
 no samples, no Freesound, no existing tune). Writes a stereo 44.1 kHz wav.
 Usage: python3 tools/audio01.py out.wav
 """
-import sys, math
+import sys, math, os
 import numpy as np
 from scipy import signal
 from scipy.io import wavfile
@@ -12,6 +12,8 @@ SR = 44100
 T = 118.0
 N = int(T * SR)
 rng = np.random.RandomState(11)
+# REAL_AMB=1: wind, clock, floor creaks and kids' laughter come from Freesound recordings in mix01.py instead
+REAL_AMB = os.environ.get("REAL_AMB") == "1"
 
 def nt(f):  # midi -> hz
     return 440.0 * 2 ** ((f - 69) / 12)
@@ -176,18 +178,18 @@ def tune_loop(t0, t1, tempo=1.0, vel=0.5, inst=clarinet):
         k += 1; t += beat
 
 # ---- ambience beds
-for (a, b, v, col, seed) in [(0, 8, .22, 900, 1), (8, 17, .2, 800, 2), (17, 25, .22, 900, 3), (25, 32, .2, 800, 4), (32, 41, .22, 900, 5),
-                             (41, 57, .3, 1000, 6), (88, 118, .1, 700, 7)]:
+for (a, b, v, col, seed) in ([] if REAL_AMB else [(0, 8, .22, 900, 1), (8, 17, .2, 800, 2), (17, 25, .22, 900, 3), (25, 32, .2, 800, 4), (32, 41, .22, 900, 5),
+                             (41, 57, .3, 1000, 6), (88, 118, .1, 700, 7)]):
     M.add(wind(b - a, v, col, seed=seed), a, 1.0)
 # clock tick-tock in town (0-25, 41-47 away) and in the room (57-76, 94-102)
-for a, b in ((0, 25), (57, 76), (88, 94)):
+for a, b in (() if REAL_AMB else ((0, 25), (57, 76), (88, 94))):
     t = a
     while t < b:
         M.add(tick(0.12, True), t, 1.0, 0.4)
         M.add(tick(0.10, False), t + 0.5, 1.0, 0.4)
         t += 1.0
 # room: creaks
-for t in (57.1, 62.4, 65.5, 70.0, 77.0, 80.5):
+for t in (() if REAL_AMB else (57.1, 62.4, 65.5, 70.0, 77.0, 80.5)):
     M.add(bp(noise(int(0.35 * SR)), 200, 900) * env(int(0.35 * SR), 0.05, 0.1, 0.4, 0.15) * 0.18, t, 1.0)
 
 # ---- S1 hat walks in (0-8): a soft kilo note + footstep per step
@@ -219,7 +221,7 @@ while tc < 38.3:
 tune_loop(33.0, 38.3, 1.6, 0.25)
 M.add(wood(1.0), 38.3, 1.0, 0.5); M.add(cymbal(0.7, 1.2), 38.3, 1.0); M.add(slide(0.8, 420, 120, 0.5), 38.35, 1.0)
 M.duck(38.2, 38.6, 0.5)
-for k in range(26):
+for k in range(0 if REAL_AMB else 26):
     tt = 38.45 + k * 0.1 + rng.rand() * 0.04
     M.add(squeak(700 + 500 * rng.rand(), 0.1, 0.35 * (1 - k / 40)), tt, 1.0, rng.uniform(-0.5, 0.8))
 for t in np.arange(32.3, 38.0, 0.33):
@@ -279,11 +281,12 @@ M.add(tuba(36, 1.2, 0.35), 112.0, 0.0)
 # ---- S15 (112-118): happy ending, 4-note trumpet + high finish
 M.add(drum_small(0.5), 112.3, 1.0)
 M.add(wood(0.3), 112.4, 1.0, 0.5)
-t = 113.0
+t0 = 115.5 if REAL_AMB else 113.0   # with speech the fanfare comes after the follow line
+t = t0
 for m, d in ((E4, .3), (G4, .3), (C5, .35), (E5, 1.6)):
     M.add(trumpet(m, d, 0.6), t, 1.0, 0.0); t += d
-M.add(tuba(36, 0.4, 0.5), 113.0, 1.0); M.add(tuba(43, 0.4, 0.5), 113.6, 1.0)
-M.add(cymbal(0.5, 1.5), 115.0, 1.0)
+M.add(tuba(36, 0.4, 0.5), t0, 1.0); M.add(tuba(43, 0.4, 0.5), t0 + 0.6, 1.0)
+M.add(cymbal(0.5, 1.5), t0 + 2.0, 1.0)
 
 # ---- master: gentle limiter + fades
 out = np.stack([M.L, M.R], axis=1)
