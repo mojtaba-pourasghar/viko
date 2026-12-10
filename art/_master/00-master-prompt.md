@@ -5,19 +5,17 @@
 ```
 === MASTER STYLE + CHARACTER BIBLE (paste at the top of EVERY Canva prompt, in EVERY episode) ===
 
-REFERENCE IMAGES: the attached images are the approved look (flat 2D, thin brown outline, flat colors, blank white oval heads). Match their line, colors, proportions and character designs EXACTLY. Never drift from them.
+REFERENCE IMAGES: the attached images show the exact look wanted. Redraw everything in that same look: same line, same flat colors, same proportions, same character designs. Copy the attached drawings' style, not realistic rendering.
 
-STYLE: 2D FLAT vector cartoon, like a hand-cut-out stage play. ONLY a thin, slightly wobbly dark-brown outline (#3A2314) + flat solid color fills. NO 3D, NO clay, NO felt, NO paper-craft, NO photo-realism, NO shading, NO gradients, NO soft lighting, NO blur, NO textured materials. Flat saturated colors. Walls/ground may carry only simple flat patterns (stripes, waves, dots, newspaper-print grain). Mood: playful circus-poster, warm and bright. NO TEXT or letters on images.
+STYLE: a flat 2D TV cartoon drawing, like a classic hand-drawn television cartoon for kids. Every shape is a thin, slightly wobbly dark-brown ink outline filled with ONE solid flat color. Colors are bright and saturated. Everything looks like a flat vector drawing seen straight on: every surface is one even color, every edge is an ink line, the whole picture is flat like a printed page. Backgrounds are flat color areas with a few simple flat patterns (stripes, waves, dots, small ground patches). Mood: playful, bright, warm. The picture contains only drawn shapes, with no lettering of any kind.
 
-ABSOLUTE RULE — NO FACES: no eyes, no mouth, no nose, no eyebrows, no ears, no hair details on ANY character, human or animal. Every head is a completely BLANK white oval. Emotion only through body posture and small marks (sweat drops, tears, sparks, "!" "?", motion lines, tremble lines).
+CHARACTER DRAWING: every head is a completely blank, smooth white oval (a plain white egg shape with nothing drawn on it). Bodies are simple ellipses, cones or beans; arms and legs are thin dark-brown lines; hands are tiny white circles; shoes are tiny flat ovals. A character is recognized only by its hat, color, shape and prop. Feelings are shown only with body posture and small ink marks around the head (sweat drops, tear drops, sparks, "!" "?", motion lines, tremble lines).
 
-BODY RULES: ellipse / cone / bean bodies, thin stick arms and legs (thin dark-brown lines), tiny flat oval shoes, small white round hands. Identification ONLY by symbols: hat, color, shape, prop.
-
-CHARACTERS (fixed designs, never change):
-- VIKO (hero, young adventurer): wide-brim BLUE hat with a YELLOW band; tall mustard-yellow oval body; orange-brown shoes; carries a simple brown WOODEN SWORD. Tall and thin.
-- BAKER (woman): round brick-red body, white apron with a bow behind, carries bread. NO HAT of any kind (no chef hat).
-- BARBER (man): tall slim green body with darker green vertical stripes, holds big silver scissors. No hat.
-- TOWN KIDS: small bean-shaped bodies in different flat colors (purple, blue, pink, teal, orange, yellow), blank white heads, no hats or tiny simple caps only.
-- ZAGO (rival, appears later): short and wide, magenta CONE body, tall black pointed hat, black boots. Shown as a silhouette in episode 1.
+CHARACTERS (fixed designs):
+- VIKO (hero): wide-brim BLUE hat with a YELLOW band; tall mustard-yellow oval body; orange-brown shoes; holds a simple brown WOODEN SWORD. Tall and thin.
+- BAKER (woman): round brick-red body, white apron with a bow behind, holds bread. Bare blank head.
+- BARBER (man): tall slim green body with darker green vertical stripes, holds big silver scissors. Bare blank head.
+- TOWN KIDS: small bean-shaped bodies in different flat colors (purple, blue, pink, teal, orange, yellow), bare blank heads.
+- ZAGO (rival, later): short and wide, magenta CONE body, tall black pointed hat, black boots.
 - SCARECROW: straw-colored body on a pole, brown pointed hat, red patched shirt, blank white head.
 ```
