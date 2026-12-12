@@ -32,6 +32,7 @@ SPK = {"viko": ("ویکو", (60, 141, 224)), "kids": ("بچه‌ها", (236, 85,
        "grandpa": ("پدربزرگ", (122, 74, 38)), "kid": ("ویکوی کوچک", (60, 141, 224)), "barber": ("سلمانی", (60, 150, 80)),
        "girl": ("دختر کوچک", (139, 79, 180)), "crowd": ("مردم", (200, 120, 40))}
 LINES = {  # id: (speaker, subtitle lines (no diacritics))
+    "V00": ("viko", ["اگه از این خط رد شم،", "دیگه هیچ‌وقت برنمی‌گردم...", "رد بشم؟"]),
     "V01": ("kids", ["ماجراجوی به‌زودی!", "ماجراجوی به‌زودی!"]), "V02": ("viko", ["دارم تمرکز می‌کنم!"]),
     "V03": ("viko", ["سلام! من ویکو هستم.", "ماجراجو!"]), "V04": ("baker", ["ماجراجوی آینده، عزیزم."]),
     "V05": ("viko", ["...آینده‌ی نزدیک."]), "V06": ("grandpa", ["یه روز می‌رم، ویکو.", "همه‌ی بیست دنیا رو می‌بینم."]),
@@ -41,7 +42,7 @@ LINES = {  # id: (speaker, subtitle lines (no diacritics))
     "V15": ("barber", ["باز اون کاغذ؟", "ده ساله بازش نکردی، ویکو!"]), "V16": ("viko", ["امروز بازش می‌کنم."]),
     "V17": ("viko", ["بیست دنیا..."]), "V18": ("girl", ["این همون نقشه‌ایه", "که پدربزرگش می‌گفت؟"]),
     "V19": ("barber", ["ویکو... اینو جمع کن.", "این‌جور چیزا آدمای بد رو می‌کشونه این‌جا."]),
-    "V20": ("baker", ["زاگو..."]), "V21": ("viko", ["یه قدم دیگه بیای...", "من... من ماجراجوام!"]),
+    "V20": ("baker", ["زاگو..."]), "V20b": ("barber", ["زاگو! دزد نقشه‌ها!", "هیچ‌وقت یه کلمه حرف نمی‌زنه...", "اومده نقشه‌ی تو رو ببره!"]), "V21": ("viko", ["یه قدم دیگه بیای...", "من... من ماجراجوام!"]),
     "V22": ("kids", ["جوهرش... داره فرار می‌کنه!"]), "V23": ("viko", ["نه، نه، نه!", "اون مال پدربزرگمه!"]),
     "V24": ("grandpa", ["یه روز می‌رم..."]), "V25": ("viko", ["نه پدربزرگ. نه یه روز...", "امروز!"]),
     "V26": ("crowd", ["رفت! واقعاً رفت!"]), "V27": ("baker", ["برو، عزیزم!"]),
@@ -60,13 +61,15 @@ def sub_sprite(lid):
     for l in lines:
         d.text((bw // 2 + 10, y), l, font=f, fill=(255, 255, 255, 255), anchor="mm", direction="rtl", language="fa"); y += lh
     nb = fn.getbbox(name, direction="rtl", language="fa"); nw = nb[2] - nb[0] + 40
-    d.rounded_rectangle([bw - nw - 10, 8, bw - 10, 56], radius=20, fill=tuple(col[::-1]) + (255,))
+    d.rounded_rectangle([bw - nw - 10, 8, bw - 10, 56], radius=20, fill=tuple(col) + (255,))
     d.text((bw - 10 - nw // 2, 31), name, font=fn, fill=(255, 255, 255, 255), anchor="mm", direction="rtl", language="fa")
     _subc[lid] = E._to_pm(im); return _subc[lid]
 
 # ------------------------------------------------------------------ timeline
 # (shot fn name, minimum duration, [(line, offset in shot)], grade)
 PLAN = [
+    # HOOK (flash-forward to the peak, cut off on a question): snatch, ink, chase, the boot over the line
+    ("k1", 1.1, []), ("k2", 1.0, []), ("k3", 1.0, []), ("k4", 2.0, [("V00", 0.35)]), ("k5", 1.5, []),
     ("a1", 2.2, [("V01", 0.3)]), ("a2", 3.0, [("V02", 1.6)]), ("a3", 2.6, []),
     ("b1", 2.0, [("V03", 0.3)]), ("b2", 2.0, [("V04", 0.9)]), ("b3", 3.4, [("V05", 0.4)]),
     ("c0", 1.2, []), ("c1", 2.0, [("V06", 0.5)]), ("c2", 1.6, [("V07", 0.6)]), ("c3", 2.4, [("V08", 0.5), ("V09", None)]),
@@ -74,7 +77,7 @@ PLAN = [
     ("d1", 2.6, [("V13", 1.3)]), ("d2", 2.4, [("V14", 1.0)]),
     ("e1", 2.4, [("V15", 0.8)]), ("e2", 1.8, [("V16", 0.2)]), ("e3", 3.4, [("V17", 1.4)]), ("e4", 1.8, [("V18", 0.6)]),
     ("e5", 2.0, [("V19", 0.3)]),
-    ("f1", 2.6, []), ("f2", 3.0, []), ("f3", 1.8, [("V20", 0.5)]), ("f4", 2.2, [("V21", 0.6)]), ("f5", 2.6, []),
+    ("f1", 2.6, []), ("f2", 4.0, []), ("f3", 1.8, [("V20", 0.5)]), ("f3b", 2.0, [("V20b", 0.3)]), ("f4", 2.2, [("V21", 0.6)]), ("f5", 2.6, []),
     ("g1", 2.2, [("V22", 0.9)]), ("g2", 3.0, []), ("g3", 1.6, [("V23", 0.2)]),
     ("h1", 3.0, []), ("h2", 2.2, []), ("h3", 1.6, [("V24", 0.5)]), ("h4", 2.0, [("V25", 0.3)]), ("h5", 3.0, []),
     ("h6", 2.0, [("V26", 0.2), ("V27", None)]),
@@ -240,6 +243,29 @@ def town_crowd(f, cam, t, x0, y, cheer=0.0, s=2.4):
         kid(f, cam, i, x0 - 200 + i * 150, y + 40, s=s * 0.95, bob=-j, armL=(60 + 80 * cheer, 20), armR=(60 + 80 * cheer, 20))
 
 # ------------------------------------------------------------------ SHOTS
+# HOOK
+def k1(t, d): return f5(t + 1.25, 2.6)
+def k2(t, d): return g1(t + 1.0, 2.2)
+def k3(t, d): return h1(t + 1.2, 3.0)
+def k4(t, d):
+    u = q(t)
+    f, cam = gate(1600, 1180 - 30 * t, 1.55 + 0.05 * t, 3)
+    tk = talkpose(SHOTS_T(t), ["V00"], 1.0)
+    put(f, cam, "rig2/props/paper-ball.png", 2150 + 40 * t, 1250 - 20 * math.sin(t * 3), 45, rot=60 * t)   # the paper, far out in the desert
+    viko(f, cam, 1500, 1640, s=3.0, turn=0.6, legR=(55, -20), footR=-20, armL=(60, 30), armR=(60, 30), head_rot=-4, tk=tk, idle=0.6)
+    sweat(f, cam, 1500, 1640 - 3.0 * 270, t)
+    grade(f, "dull"); tint(f, (40, 60, 120), 0.12); vignette(f, 0.5)
+    return f
+def k5(t, d):   # freeze + rewind to "this morning"
+    f, cam = gate(1600, 1180, 1.55 + 0.4 * ease(clamp(t / 0.5)), 3)
+    viko(f, cam, 1500, 1640, s=3.0, turn=0.6, legR=(55, -20), footR=-20, armL=(60, 30), armR=(60, 30), idle=0)
+    f[:] = desat(f, 0.9, warm=False)
+    for i in range(8):   # rewind streaks
+        y = int((i * 263 + t * 2600) % H); cv2.line(f, (0, y), (W, y), (230, 230, 230), 3, cv2.LINE_AA)
+    a = clamp((t - 0.2) / 0.25)
+    if a > 0: E.draw_card(f, ["امروز صبح..."], W / 2, H / 2 - 300, scale=0.8 * (0.85 + 0.15 * ease(a)), alpha=a, size=100, rot=-3)
+    return f
+
 # Seq 1 — the boot that never steps
 def a1(t, d):
     f, cam = gate(1700, 1500, 2.6, 4)
@@ -528,7 +554,10 @@ def f2(t, d):  # tilt up from boots to hat, backlit in the doorway
     cy = lerp(1650, 1150, u)
     f, cam = zago_in_door(t, 2.2, 2780, cy, 3.2, 2780, 1640, idle=0.6)
     glow(f, W / 2, 300, 900, (180, 230, 255), 0.35)
-    grade(f, "dark"); return f
+    grade(f, "dark")
+    a = clamp((t - (d - 1.4)) / 0.25)          # name card: who is he?
+    if a > 0: E.draw_card(f, ["زاگو", "دزد نقشه‌ها"], W / 2, 330, scale=0.7 * (0.85 + 0.15 * ease(a)), alpha=a, size=96, rot=3)
+    return f
 
 def f3(t, d):
     f, cam = saloon(1.45, 1250, 1250, b=4)
@@ -540,6 +569,16 @@ def f3(t, d):
     tk = talkpose(SHOTS_T(t), ["V20"], 0.8)
     baker(f, cam, 950, 1520 + 200 * dive, s=2.4, armL=(120, 60), armR=(120, 60), front=(True, True), tk=tk)
     put(f, cam, SH.tabletop(900), 950, 1560, 160)  # counter
+    grade(f, "dark"); return f
+
+def f3b(t, d):  # the barber, crouched behind a table, tells Viko (and us) who this is
+    f, cam = saloon(1.9, 1500, 1350, b=6)
+    u = q(t)
+    tk = talkpose(SHOTS_T(t), ["V20b"], 1.0); a = amp(SHOTS_T(t), ["V20b"])
+    barber(f, cam, 1500, 1850, s=3.0, sit=0.7, lean=14, armL=(40 + 70 * a, 70), armR=(30, 20), held=("rig2/barber/scissors.png", 42, 80, (0.5, 0.2)),
+           head_rot=-8, tk=tk)
+    put(f, cam, SH.tabletop(900), 1500, 1760, 160)
+    sweat(f, cam, 1500 + 60, 1850 - 3.0 * 250, t)
     grade(f, "dark"); return f
 
 def f4(t, d):
@@ -588,7 +627,12 @@ def g1(t, d):
         if p <= 0: continue
         x0 = W / 2 + rng.uniform(-420, 420); y0 = 760 + rng.uniform(-90, 90)
         x = x0 + 50 * math.sin(i + t * 9) * p; y = y0 + p * 700
-        put(f, SC, f"rig2/props/ink-{i % 8}.png", x, y, 64, rot=90 + 20 * math.sin(t * 12 + i))
+        # an ink "ant": three dark drops in a row + tiny legs, wiggling as it runs down
+        for j in range(3):
+            cx_, cy_ = int(x + 4 * math.sin(t * 20 + i + j)), int(y - j * 16)
+            cv2.ellipse(f, (cx_, cy_), (9 - j, 7), 90, 0, 360, (30, 25, 35), -1, cv2.LINE_AA)
+        for sgn in (-1, 1):
+            cv2.line(f, (int(x), int(y - 16)), (int(x + sgn * 14), int(y - 16 + 8 * math.sin(t * 30 + i))), (30, 25, 35), 2, cv2.LINE_AA)
     grade(f, "dark"); return f
 
 def g2(t, d):

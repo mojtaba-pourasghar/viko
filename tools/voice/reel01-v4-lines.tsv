@@ -5,13 +5,13 @@ V02	Umbriel	[strained] دارَم تَمَرکُز می‌کُنَم!
 V03	Umbriel	[proudly] سَلام! مَن ویکو هَستَم. ماجَراجو!
 V04	Sulafat	[kindly] ماجَراجویِ آیَندِه، عَزیزَم.
 V05	Umbriel	[deflated] ...آیَندِه‌یِ نَزدیک.
-V06	Gacrux	[warmly] یه روز می‌رَم، ویکو. هَمِه‌یِ بیست دُنیا رو می‌بینَم.
+V06	Algenib	[warmly] یه روز می‌رَم، ویکو. هَمِه‌یِ بیست دُنیا رو می‌بینَم.
 V07	Zephyr	[excited] مَنَم میام! مَنَم میام!
-V08	Gacrux	[chuckling] قول؟
+V08	Algenib	[chuckling] قول؟
 V09	Zephyr	[excited] قول!
-V10	Gacrux	[wistful] یه روز می‌رَم...
-V11	Gacrux	[tired] یه روز...
-V12	Gacrux	[whispering] ...بِه‌زودی.
+V10	Algenib	[wistful] یه روز می‌رَم...
+V11	Algenib	[tired] یه روز...
+V12	Algenib	[whispering] ...بِه‌زودی.
 V13	Umbriel	[thoughtful] آمادِه...؟ مَن هَمیشِه آمادِه‌اَم.
 V14	Umbriel	[sheepish] آخ! ...تَقریباً آمادِه.
 V15	Orus	[teasing] باز اون کاغَذ؟ دَه سالِه بازِش نَکَردی، ویکو!
@@ -31,3 +31,5 @@ V26c	Puck	[cheering] رَفت! واقِعاً رَفت!
 V26d	Leda	[cheering] رَفت! واقِعاً رَفت!
 V27	Sulafat	[tearful] بُرو، عَزیزَم!
 V28	Umbriel	[energetic] بَرایِ دیدَنِ بَخشِ بَعدی، فالو کُنید!
+V20b	Orus	[urgent] زاگو! دُزدِ نَقشِه‌ها! هیچ‌وَقت یه کَلَمِه حَرف نِمی‌زَنِه... اومَدِه نَقشِه‌یِ تو رو بِبَرِه!
+V00	Umbriel	[tense] اَگِه از این خَط رَد شَم، دیگِه هیچ‌وَقت بَرنِمی‌گَردَم... رَد بِشَم؟

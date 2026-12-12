@@ -51,7 +51,7 @@ VIKO = dict(head="rig/viko/head.png", body="rig/viko/body.png", hat="rig/viko/ha
 VIKO_TEEN = dict(VIKO, leg=58, hip=-60, body_h=96, body_c=-106, head_h=64, head_c=-182, sh_y=-140, sh_x=21, arm=54, hat_w=128, hat_y=-196)
 VIKO_KID = dict(VIKO, leg=40, hip=-42, hip_x=10, body_h=72, body_c=-76, head_h=62, head_c=-140, sh_y=-100, sh_x=17, arm=42,
                 hand_r=6.5, boot_w=24, hat_w=150, hat_y=-150, hat_anchor=0.8)
-GRANDPA = dict(head="rig2/grandpa/head.png", body="rig2/grandpa/body.png", hat="rig2/grandpa/hat.png", boot="rig2/grandpa/boot.png",
+GRANDPA = dict(head="rig2/grandpa/head.png", beard="rig2/grandpa/beard.png", body="rig2/grandpa/body.png", hat="rig2/grandpa/hat.png", boot="rig2/grandpa/boot.png",
                limb=(38, 74, 122), lw=4.2, leg=62, hip=-64, hip_x=13, body_h=118, body_c=-118, head_h=64, head_c=-205,
                sh_y=-160, sh_x=24, arm=66, hand_r=7.5, boot_w=36, hat_w=150, hat_y=-222, hat_anchor=0.8)
 ZAGO = dict(head="rig2/zago/head.png", body="rig2/zago/body.png", hat="rig2/zago/hat.png", boot="rig2/zago/boot.png",
@@ -134,6 +134,10 @@ def puppet(frame, cam, D, x, y, s=2.9, flip=1, turn=0.0, lean=0.0, bob=0.0, squa
     hd = _part(D["head"]); k = D["head_h"] / hd.shape[0]
     Mh = Cb @ M3(0, D["head_c"] + head_dy, head_rot) @ M3(0, 0, 0, k * (1 - 0.15 * turn), k)
     blit(frame, hd, Mh @ M3(-hd.shape[1] / 2, -hd.shape[0] / 2), alpha)
+    if D.get("beard"):   # beard on the face (grandpa): hangs from the lower half of the head
+        bd = _spr(D["beard"]); kb = D["head_h"] * D.get("beard_h", 0.78) / bd.shape[0]
+        Mb_ = Cb @ M3(0, D["head_c"] + head_dy + D["head_h"] * D.get("beard_y", 0.05), head_rot) @ M3(0, 0, 0, kb * (1 - 0.15 * turn), kb)
+        blit(frame, bd, Mb_ @ M3(-bd.shape[1] / 2, 0), alpha)
     if D.get("hat") and hat_on:
         hs = _spr(D["hat"]); k = D["hat_w"] / hs.shape[1] * hat[3]
         Mh = Cb @ M3(hat[0] + 4 * turn, D["hat_y"] + hat[1] + head_dy, head_rot + hat[2]) @ M3(0, 0, 0, k * (1 - 0.12 * turn), k)

@@ -39,4 +39,7 @@ if __name__ == "__main__":
         else:
             im.save(dst)
     import runpy; runpy.run_path(os.path.join(os.path.dirname(__file__), "fix_sprites.py"))
+    bo = os.path.join(os.path.dirname(__file__), "..", "..", "art", "rig2", "grandpa", "body-orig.png")
+    if os.path.exists(bo): os.remove(bo)   # body.png was just re-cut from the sheet; beard.py splits it again
+    runpy.run_path(os.path.join(os.path.dirname(__file__), "beard.py"))
     print("rig2 ok")

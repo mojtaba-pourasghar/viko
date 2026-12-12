@@ -92,6 +92,12 @@ def waltz(t0, t1, vel=0.45):   # grandpa's slow 3/4 cello
 
 
 # ======================================================================= SCORE (original; per shot name)
+# 0. HOOK: hits on each flash-forward cut, heartbeat drum under the question, tape-rewind slide into "this morning"
+for n in ("k1", "k2", "k3"): MU.add(drum_big(0.9), S0(n)); MU.add(cymbal(0.35, 0.5), S0(n))
+zago(S0("k1"), 0.7, tempo=2.2)
+for k in range(int(D0("k4") / 0.75)): MU.add(drum_big(0.45), S0("k4") + 0.2 + k * 0.75); MU.add(drum_big(0.3), S0("k4") + 0.42 + k * 0.75)
+MU.add(cello(36, D0("k4"), 0.35), S0("k4"))
+MU.add(slide(1.0, 900, 150, 0.5), S0("k5") + 0.05)
 # 1. the boot that never steps: playful brass, comic hits
 march(S0("a1"), S0("a3") + 1.2, 1.1, 0.25, lead=clarinet)
 MU.add(drum_big(0.6), S0("a3") + 0.7); MU.add(slide(0.7, 700, 250, 0.4), S0("a3") + 1.1)   # foot pulled back: slide down
@@ -157,8 +163,8 @@ def fs(fid, t0, length=None, off=0.0, gain=0.5, pan=0.0, fade=0.05, rate=1.0, mi
 
 AMB = ns["Mix"]()
 # beds
-fs("181252", 0.0, S0("c0"), off=5, gain=0.35, mix=AMB, fade=0.4)                     # desert wind at the town line
-fs("666249", 0.3, 5.0, off=20, gain=0.4, mix=AMB)                                      # tumbleweed
+fs("181252", S0("a1"), S0("c0") - S0("a1"), off=5, gain=0.35, mix=AMB, fade=0.4)                     # desert wind at the town line
+fs("666249", S0("a1") + 0.3, 5.0, off=20, gain=0.4, mix=AMB)                                      # tumbleweed
 fs("813355", S0("c1"), S0("d1") - S0("c1") - 2.2, off=10, gain=0.2, pan=0.4, mix=AMB, fade=0.3)   # grandpa's clock
 fs("813355", S0("d1"), S0("e1") - S0("d1"), off=40, gain=0.15, pan=0.4, mix=AMB, fade=0.3)
 fs("661686", S0("e1"), S0("e3") + 1.4 - S0("e1"), gain=0.5, mix=AMB, fade=0.3)       # saloon murmur, dies on «بیست دنیا»
@@ -166,7 +172,13 @@ fs("813355", S0("e3") + 1.4, S0("f1") - S0("e3") - 1.4, off=60, gain=0.3, pan=-0
 fs("181252", S0("f1"), S0("h1") - S0("f1"), off=40, gain=0.3, mix=AMB, fade=0.4)       # wind through the open door
 fs("181252", S0("h1"), T - S0("h1"), off=80, gain=0.45, mix=AMB, fade=0.3)
 # foley
-for k in range(4): fs("802579", 0.4 + k * 0.7, gain=0.12, pan=0.5)
+fs("877978", S0("k1") + 0.2, gain=0.7); fs("163383", S0("k1"), 1.0, gain=0.4, rate=0.8)     # snatch
+for k in range(int(D0("k2") / 0.1)): FX.add(wood(0.08), S0("k2") + k * 0.1, 1.0, -0.3 + (k % 7) * 0.1)   # ink tiptoe
+for k in range(4): fs("802579", S0("k3") + k * 0.25, gain=0.3)                        # running
+fs("181252", S0("k4"), D0("k4"), off=60, gain=0.5, mix=AMB, fade=0.3)
+fs("877978", S0("k5") + 0.05, gain=0.6, rate=0.6)                                      # rewind whoosh
+# foley
+for k in range(4): fs("802579", S0("a1") + 0.4 + k * 0.7, gain=0.12, pan=0.5)
 fs("416703", S0("a3") + 1.3, 2.4, gain=0.55, pan=0.4)                                 # town laughs when he steps back
 fs("877978", S0("b1") + 0.05, gain=0.4); fs("880771", S0("b1") + 0.6, gain=0.35)      # spin + sparkle
 for k in range(4): fs("802579", S0("b2") + k * 0.3, gain=0.2, pan=0.4)               # baker steps
