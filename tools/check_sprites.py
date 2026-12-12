@@ -3,7 +3,7 @@
 no near-white opaque pixel connected to the outside)."""
 import cv2, glob, numpy as np, sys
 bad = 0
-for p in sorted(glob.glob("art/rig/**/*.png", recursive=True)):
+for p in sorted((glob.glob("art/rig/**/*.png", recursive=True) + glob.glob("art/rig2/**/*.png", recursive=True))):
     im = cv2.imread(p, -1)
     a = im[..., 3] > 40
     white = (im[..., :3].min(axis=2) > 246) & a

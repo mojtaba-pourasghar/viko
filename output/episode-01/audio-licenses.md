@@ -1,7 +1,66 @@
 # مجوز صداها — قسمت ۱
 
-## ریلز ۱
+## ریلز ۱ (نسخه‌ی ۳، ۱۸۴ ثانیه، ۱۲ دسامبر)
 
+### گفتار (Google AI Studio، مدل `gemini-3.8-flash-tts`)
+متن TTS کاملاً اعراب‌گذاری شده (`tools/voice/reel01-v3-lines.tsv`)؛ زیرنویس بدون اعراب است. احساس هر خط با یک برچسب یک‌کلمه‌ای در کروشه.
+
+| نقش | صدا | پردازش |
+|---|---|---|
+| ویکو (مرد جوان) | Umbriel | — |
+| مادر/خانم نانوا (زن) | Sulafat | — |
+| پدربزرگ (پیرمرد) | Gacrux | زیر کردن صدا ۰٫۹، کند کردن ۰٫۸۸، لرزش خفیف (ffmpeg rubberband/vibrato) |
+| ویکوی کودک | Zephyr | ۳ نیم‌پرده زیرتر |
+| ویکوی نوجوان | Puck | ۲ نیم‌پرده زیرتر |
+| بچه‌های مسخره‌کن (سه صدا روی هم) | Leda، Puck، Zephyr | ۳ تا ۶ نیم‌پرده زیرتر |
+| زن‌های جمعیت | Kore، Despina | — |
+| مرد جمعیت | Orus | — |
+| زاگو | **بی‌کلام** | فقط خرخر و نفس (Freesound ۱۷۹۳۱۲ و ۱۶۳۳۸۳، بم‌تر شده) |
+
+### صدای محیط و افکت (Freesound، همه با مجوز CC0 1.0)
+
+| شناسه | عنوان | سازنده |
+|---|---|---|
+| [513938](https://freesound.org/s/513938/) | Writing - pencil on paper | magnus1906 |
+| [710163](https://freesound.org/s/710163/) | Paper Rip 4 | omgitsjo |
+| [334200](https://freesound.org/s/334200/) | Paper Crumple 3 | WasabiWielder |
+| [725251](https://freesound.org/s/725251/) | PaperCrumpling 2 | lematt |
+| [741368](https://freesound.org/s/741368/) | Cartoon Pop | Mish7913 |
+| [882266](https://freesound.org/s/882266/) | Cartoon Pops Popping | Qvantor |
+| [877978](https://freesound.org/s/877978/) | Whoosh Fast Pass-By | Qvantor |
+| [855096](https://freesound.org/s/855096/) | Unusual Crow Caw Call 2 | qubodup |
+| [855095](https://freesound.org/s/855095/) | Unusual Crow Caw Call 1 | qubodup |
+| [642010](https://freesound.org/s/642010/) | Fly buzzing my head at a lake | burgersmoke |
+| [377552](https://freesound.org/s/377552/) | Wooden Creak | Mafon2 |
+| [510496](https://freesound.org/s/510496/) | SpringBoing.wav | Slanted |
+| [661686](https://freesound.org/s/661686/) | Ambience_Bar_No_Music.wav | Dokuta_Gerovv |
+| [349691](https://freesound.org/s/349691/) | clink glasses.wav | Mikes-MultiMedia |
+| [480613](https://freesound.org/s/480613/) | R10-27-Boots with Spurs.wav | craigsmith |
+| [802579](https://freesound.org/s/802579/) | Creaking Floorboards 07 | qubodup |
+| [873865](https://freesound.org/s/873865/) | Dropping silverware | cb9382 |
+| [811115](https://freesound.org/s/811115/) | kicking chairs 1 | Logicogonist |
+| [179312](https://freesound.org/s/179312/) | snort.WAV | simonjeffery13 |
+| [163383](https://freesound.org/s/163383/) | Heavy Breathing | Under7dude |
+| [666249](https://freesound.org/s/666249/) | Wind with tumbleweed rolling on the road | felix.blume |
+| [402781](https://freesound.org/s/402781/) | Butterfly Wings Fluttering 1.wav | FunWithSound |
+| [458398](https://freesound.org/s/458398/) | Balloon Pop / Christmas cracker / Confetti Cannon | Breviceps |
+| [403002](https://freesound.org/s/403002/) | classic dizzy take slide whistle.wav | martian |
+| [880771](https://freesound.org/s/880771/) | Sparkle Burst | Qvantor |
+| [826093](https://freesound.org/s/826093/) | Crickets and Wind Through Trees at Night | PKCubed |
+| [181252](https://freesound.org/s/181252/) | a gentle breeze, wind 3 | mario1298 |
+| [813355](https://freesound.org/s/813355/) | 1min Clock Ticking - CC0 | bulkmoerls |
+| [416703](https://freesound.org/s/416703/) | Laugh Group of Children.wav | FunWithSound |
+| [154451](https://freesound.org/s/154451/) | Pages Flipping_1-2.aif | lucaslara |
+| [657832](https://freesound.org/s/657832/) | backpack rustling sounds | breadparticles |
+
+### موسیقی
+با `tools/audio01v3.py` از صفر سنتز شده (ترومپت، توبا، آکاردئون، کلارینت، زایلوفون، چلو، هارپ، فلوت، پیانو، زنگ، طبل و سنج). تم پنج‌نُتی ویکو، موتیف کج توبا برای زاگو، مارش و والس پدربزرگ اصیل‌اند و از هیچ آهنگی گرفته نشده‌اند.
+
+### فونت‌ها
+Vazirmatn (SIL OFL 1.1) برای زیرنویس؛ Lalezar (OFL) برای کارت «بخش بعدی».
+
+---
+## نسخه‌ی قدیمی (ریلز ۱ نسخه‌ی ۲، داستان ۵ ریلزی، جایگزین شد)
 ### گفتار
 همه‌ی ۱۳ خط با Google AI Studio (مدل `gemini-3.8-flash-tts`) ساخته شده است. صدای ویکو: `Umbriel` (مرد جوان). صدای خانم نانوا: `Sulafat` (زن گرم). متن TTS کاملاً اعراب‌گذاری شده (`tools/voice/reel01-lines.tsv`)؛ زیرنویس بدون اعراب است.
 
