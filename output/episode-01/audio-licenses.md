@@ -1,5 +1,54 @@
 # مجوز صداها — قسمت ۱
 
+## بخش ۱ «امروز می‌رم!» (نسخه‌ی ۴، ۱۳۴ ثانیه، ۱۲ دسامبر) — `part-01.mp4`
+
+### گفتار (Google AI Studio)
+۲۱ خط با `gemini-3.8-flash-tts`؛ ۷ خط (V14، V16 تا V21، V28) با `gemini-3.8-flash-lite-tts` چون سهمیه‌ی روزانه‌ی مدل اول (۱۰ درخواست برای هر کلید) تمام شد. همان صداها. متن TTS اعراب‌دار: `tools/voice/reel01-v4-lines.tsv`.
+
+| نقش | صدا | پردازش |
+|---|---|---|
+| ویکو | Umbriel | — |
+| پدربزرگ | Gacrux | کمی بم‌تر و کندتر، لرزش ملایم؛ پژواک در خاطره |
+| ویکوی کوچک | Zephyr | ۳ نیم‌پرده زیرتر |
+| خانم نانوا | Sulafat | — |
+| سلمانی | Orus | — |
+| دختر کوچک | Leda | ۳ نیم‌پرده زیرتر |
+| بچه‌ها (هم‌خوانی) | Leda، Puck، Kore | ۳ تا ۴ نیم‌پرده زیرتر، روی هم |
+| مردم | Orus، Kore، Puck، Leda | روی هم |
+| زاگو | بی‌کلام | فقط خرناس و نفس (Freesound) و توبا |
+
+### Freesound (همه CC0 1.0)
+
+| شناسه | عنوان | سازنده |
+|---|---|---|
+| [154451](https://freesound.org/s/154451/) | Pages Flipping_1-2.aif | lucaslara |
+| [163383](https://freesound.org/s/163383/) | Heavy Breathing | Under7dude |
+| [179312](https://freesound.org/s/179312/) | snort.WAV | simonjeffery13 |
+| [181252](https://freesound.org/s/181252/) | a gentle breeze, wind 3 | mario1298 |
+| [349691](https://freesound.org/s/349691/) | clink glasses.wav | Mikes-MultiMedia |
+| [377552](https://freesound.org/s/377552/) | Wooden Creak | Mafon2 |
+| [416703](https://freesound.org/s/416703/) | Laugh Group of Children.wav | FunWithSound |
+| [458398](https://freesound.org/s/458398/) | Balloon Pop / Christmas cracker / Confetti Cannon | Breviceps |
+| [480613](https://freesound.org/s/480613/) | R10-27-Boots with Spurs.wav | craigsmith |
+| [510496](https://freesound.org/s/510496/) | SpringBoing.wav | Slanted |
+| [657832](https://freesound.org/s/657832/) | backpack rustling sounds | breadparticles |
+| [661686](https://freesound.org/s/661686/) | Ambience_Bar_No_Music.wav | Dokuta_Gerovv |
+| [666249](https://freesound.org/s/666249/) | Wind with tumbleweed rolling on the road | felix.blume |
+| [725251](https://freesound.org/s/725251/) | PaperCrumpling 2 | lematt |
+| [741368](https://freesound.org/s/741368/) | Cartoon Pop | Mish7913 |
+| [802579](https://freesound.org/s/802579/) | Creaking Floorboards 07 | qubodup |
+| [811115](https://freesound.org/s/811115/) | kicking chairs 1 | Logicogonist |
+| [813355](https://freesound.org/s/813355/) | 1min Clock Ticking - CC0 | bulkmoerls |
+| [873865](https://freesound.org/s/873865/) | Dropping silverware | cb9382 |
+| [877978](https://freesound.org/s/877978/) | Whoosh Fast Pass-By | Qvantor |
+| [880771](https://freesound.org/s/880771/) | Sparkle Burst | Qvantor |
+| [882266](https://freesound.org/s/882266/) | Cartoon Pops Popping | Qvantor |
+
+### موسیقی
+اصیل و سنتزشده با `tools/audio01v4.py` (ترومپت تم ویکو، توبای کج زاگو، والس آکاردئون/چلوی پدربزرگ، پیانوی ناکوک میخانه، هارپ، فلوت، زنگ، طبل و سنج).
+
+---
+
 ## ریلز ۱ (نسخه‌ی ۳، ۱۸۴ ثانیه، ۱۲ دسامبر)
 
 ### گفتار (Google AI Studio، مدل `gemini-3.8-flash-tts`)
