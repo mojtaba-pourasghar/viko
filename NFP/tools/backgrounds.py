@@ -62,88 +62,118 @@ def finish(s,name,texts=(),vig=.55):
         layer=layer.rotate(t[4],center=t[1],resample=Image.BICUBIC); im.paste(layer,(0,0),layer)
     im.save(f'{OUT}/{name}.png')
 
-# 1 storm at night
-s,c=new(); grad(c,0,H,['070b1c','16264a','0d1a33'])
-for x,y,r in ((150,250,190),(420,190,240),(760,270,220),(980,200,170),(600,330,170)): circ(c,x,y,r,'1b2340',.92)
-c.set_line_width(16); c.set_source_rgba(*rgb('fff3b0'),.95)
-c.move_to(790,380); [c.line_to(*p) for p in ((730,560),(800,565),(700,790))]; c.stroke(); glow(c,750,560,330,'fff3b0',.25)
-waves(c,1050,'13294d',42,110,0)
-c.save(); c.translate(540,1080); c.rotate(-.13)
-poly(c,[(-230,0),(230,0),(160,100),(-170,100)],'7a4a2a'); c.rectangle(-8,-260,16,260); fill(c,'4a2c18')
-poly(c,[(10,-255),(180,-70),(10,-50)],'c9c3b4'); c.restore()
-waves(c,1180,'0f2140',55,90,2); waves(c,1400,'0a1830',60,130,4)
-R=random.Random(5); c.set_line_width(3); c.set_source_rgba(.75,.83,1,.28)
-for _ in range(260):
-    x,y=R.uniform(-100,W),R.uniform(0,H); c.move_to(x,y); c.line_to(x+18,y+62)
-c.stroke(); finish(s,'01-storm')
-# 2 beach by day
-s,c=new(); grad(c,0,900,['4aa8e0','a9ddf2','ffe9bd'])
-circ(c,820,330,105,'ffe27a'); glow(c,820,330,330,'fff0a0',.5)
-for x,y in ((190,380),(520,250)):
-    for dx,dy,r in ((0,0,62),(70,-28,80),(150,4,60)): circ(c,x+dx,y+dy,r,'ffffff',.9)
-grad(c,900,1190,['1785a8','35b8bd'])
-waves(c,1150,'bfeee6',14,70,1,1230); waves(c,1185,'f2cd86',18,160,0)
-grad(c,1260,H,['f2cd86','d79f58'])
-palm(c,150,1420,720,90,'8a5a2e','2f8a4a','3fa65a'); palm(c,960,1300,520,-70,'7c4f28','2a7a42','379550')
-R=random.Random(8)
-for _ in range(90): oval(c,R.uniform(0,W),R.uniform(1300,H),R.uniform(4,13),R.uniform(3,8),'b98545',.7)
-finish(s,'02-beach',vig=.35)
-# 3 bottle note
-s,c=new(); grad(c,0,H,['6b4522','a9763f','5a3819'])
-R=random.Random(2)
-for _ in range(900): circ(c,R.uniform(0,W),R.uniform(0,H),R.uniform(2,6),'e8c488',R.uniform(.08,.35))
-glow(c,540,800,700,'ffd998',.45)
-c.save(); c.translate(540,800); c.rotate(-.05)
-rrect(c,-400,-320,800,640,24,'000000',.35)
-c.translate(-14,-18); rrect(c,-400,-320,800,640,24,'f4e6c4')
+
+def shade(c,x,y,r,a=.75):
+    g=cairo.RadialGradient(x,y,r*.25,x,y,r); g.add_color_stop_rgba(0,0,0,0,0); g.add_color_stop_rgba(1,0,0,0,a)
+    c.set_source(g); c.rectangle(0,0,W,H); c.fill()
+def fog(c,y,h,col,a):
+    g=cairo.LinearGradient(0,y-h,0,y+h)
+    for o,al in ((0,0),(.5,a),(1,0)): g.add_color_stop_rgba(o,*rgb(col),al)
+    c.set_source(g); c.rectangle(0,y-h,W,2*h); c.fill()
+def rain(c,n,a,seed):
+    R=random.Random(seed); c.set_line_width(3); c.set_source_rgba(.7,.8,1,a)
+    for _ in range(n):
+        x,y=R.uniform(-100,W),R.uniform(0,H); c.move_to(x,y); c.line_to(x+16,y+58)
+    c.stroke()
+def corridor(c,cols,vy,seed):
+    """rows of palms closing toward a vanishing point, far to near"""
+    R=random.Random(seed)
+    for i,col in enumerate(cols):
+        t=i/(len(cols)-1); off=90+t*520; base=vy+60+t*t*900; h=260+t*1150
+        for sgn in (-1,1):
+            for k in range(2):
+                x=540+sgn*(off+k*(60+t*130)+R.uniform(-20,20))
+                palm(c,x,base+R.uniform(-20,30),h*R.uniform(.85,1.1),-sgn*(40+t*170),col,col,col)
+        fog(c,base,90+t*60,'5a1a2a' if vy>850 else '2a5a7a',.16*(1-t))
+
+# 1 deck in the storm
+s,c=new(); grad(c,0,1010,['03050f','111d3a','27406a'])
+for x,y,r in ((100,230,200),(400,150,260),(720,260,230),(1000,160,220)): circ(c,x,y,r,'0b1124',.9)
+c.set_line_width(12); c.set_source_rgba(*rgb('e8f0ff'),.95); c.move_to(850,300)
+[c.line_to(*p) for p in ((790,500),(860,510),(770,760))]; c.stroke(); glow(c,815,520,460,'8fb4ff',.4)
+waves(c,880,'12294a',50,120,0); waves(c,990,'0a1a33',70,150,2)
+poly(c,[(390,1000),(690,1000),(1300,H),(-220,H)],'3a2416')
+for i in range(-5,6):
+    c.move_to(540+i*27,1000); c.line_to(540+i*135,H)
+c.set_line_width(5); c.set_source_rgba(0,0,0,.55); c.stroke()
+for side in (-1,1):
+    for t in (0,.18,.42,.75):
+        x=540+side*(150+t*560); y=1000+t*900; c.rectangle(x-8-t*14,y-70-t*230,16+t*28,70+t*230); fill(c,'1c100a')
+    c.move_to(540+side*150,930); c.line_to(540+side*780,1500); c.set_line_width(20); c.set_source_rgb(*rgb('1c100a')); c.stroke()
+c.rectangle(525,330,30,690); fill(c,'1c100a'); poly(c,[(555,360),(800,800),(555,780)],'6c6a78',.85)
+rain(c,420,.32,5); shade(c,540,1000,1300); finish(s,'01-storm',vig=.6)
+# 2 beach at dusk
+s,c=new(); grad(c,0,980,['0b0f2c','3a2258','a5405a','f0915a'])
+stars(c,70,420,6); glow(c,540,960,520,'ffc070',.7); circ(c,540,985,130,'ffd08a')
+grad(c,980,1180,['3b2a55','152241'])
+for i in range(7): oval(c,540+((-1)**i)*i*9,1005+i*24,150-i*14,5,'ffb070',.6)
+grad(c,1180,H,['6a3f45','1d1220'])
+for i,(col,y,h) in enumerate((('3a2140',1190,330),('21122c',1330,620),('0b0612',1700,1100))):
+    palm(c,200-i*130,y,h,70+i*50,col,col,col); palm(c,880+i*130,y+30,h*.9,-60-i*50,col,col,col)
+    fog(c,y,80,'c0607a',.14)
+shade(c,540,1050,1350,.7); finish(s,'02-beach',vig=.5)
+# 3 note by torch light
+s,c=new(); grad(c,0,H,['1a0f08','2e1b0e','0e0805'])
+for i in range(14):
+    c.rectangle(0,i*140,W,5); fill(c,'000000',.45)
+glow(c,540,760,720,'ffc870',.6)
+c.save(); c.translate(540,760); c.rotate(-.05)
+rrect(c,-380,-300,800,640,18,'000000',.55); rrect(c,-400,-320,800,640,18,'e8d3a4')
+for x in (-330,330): circ(c,x,-270,18,'8a2a20')
 c.restore()
-c.save(); c.translate(560,1380); c.rotate(-.35)
-rrect(c,-270,-92,460,184,80,'4fb89a',.82); rrect(c,170,-42,130,84,16,'4fb89a',.82); rrect(c,288,-48,54,96,14,'8a5a2e')
-rrect(c,-230,-68,360,26,13,'ffffff',.45); c.restore()
-finish(s,'03-note',texts=[('اگر صندوق تق‌تق کرد،',(530,640),66,(60,35,20,255),3),('اول خوب بشمار!',(530,790),84,(178,40,32,255),3),('— ناخدای قبلی',(380,990),48,(110,80,50,255),3)])
-# 4 supplies
-s,c=new(); grad(c,0,H,['1f4f7a','163a5c','0e2740']); glow(c,540,780,760,'7fc4e8',.35)
-def shadow(x,y,rx,ry): oval(c,x,y,rx,ry,'000000',.3)
-shadow(560,620,300,55)
-rrect(c,270,390,500,210,60,'bfe6fa',.95); rrect(c,765,450,70,90,14,'bfe6fa'); rrect(c,830,442,46,106,12,'2b7fd0')
-rrect(c,270,490,500,110,50,'49a9e6'); rrect(c,420,405,200,180,14,'ffffff',.9)
-for x,y in ((270,900),(500,930),(380,780)):
-    shadow(x+14,y+105,120,30); circ(c,x,y,112,'6b3f20'); circ(c,x-28,y-30,45,'8a5a32',.7)
-    for dx,dy in ((10,-42),(48,-20),(14,0)): circ(c,x+dx,y+dy,13,'2e1a0c')
-shadow(790,985,150,32)
-c.save(); c.translate(790,850); c.rotate(-.5)
-glow(c,0,-230,260,'fff3a0',.75); rrect(c,-55,-80,110,250,26,'e0473a'); poly(c,[(-55,-60),(55,-60),(90,-160),(-90,-160)],'c2362c')
-oval(c,0,-160,90,28,'fff6b8'); rrect(c,-18,0,36,60,14,'3a1a18'); c.restore()
-finish(s,'04-supplies',texts=[('آب',(520,495),80,(30,80,130,255),0)])
-# 5 night jungle with footprints
-s,c=new(); grad(c,0,H,['060f22','0f2b3a','0a1c22']); stars(c,130,800,4)
-circ(c,780,300,120,'f4f0d0'); circ(c,730,270,105,'0a1a2c'); glow(c,780,300,360,'cfe4ff',.22)
-R=random.Random(11)
-for layer,(col,y,n) in enumerate((('103630',900,9),('0c2a26',1060,7))):
-    for i in range(n):
-        x=i*W/(n-1)+R.uniform(-50,50); h=R.uniform(300,520)
-        palm(c,x,y+R.uniform(-20,40),h,R.uniform(-80,80),col,col,col)
-    c.rectangle(0,y,W,H-y); fill(c,col)
-grad(c,1150,H,['1d3a33','0c1f1c'])
-poly(c,[(470,1150),(610,1150),(900,H),(180,H)],'3d4a38')
-for i in range(9):
-    t=i/8; y=1190+t*t*640; x=540+(-1)**i*(22+t*110); r=10+t*34
-    oval(c,x,y,r*.7,r,'9ee8c8',.75)
-    for k in range(3): circ(c,x+(k-1)*r*.55,y-r*1.25,r*.22,'9ee8c8',.75)
-    glow(c,x,y,r*2.4,'7de0c0',.18)
-palm(c,-20,1700,900,190,'05110f','06140f','081a13'); palm(c,1100,1600,800,-190,'05110f','06140f','081a13')
-finish(s,'05-jungle',vig=.6)
-# 6 the chest
-s,c=new(); grad(c,0,900,['0a0f2a','2a2250','6b3a5a']); stars(c,160,620,9)
-grad(c,900,1150,['1a2a52','2b4a6e']); waves(c,1150,'7a5a42',18,170,0); grad(c,1230,H,['7a5a42','35261f'])
-palm(c,90,1330,680,110,'1a100d','0f2a1e','123324')
-glow(c,560,1110,560,'ffb53a',.55)
-c.save(); c.translate(560,1180); c.rotate(.04)
-rrect(c,-270,-70,540,300,22,'6a3b1e'); c.new_sub_path(); c.save(); c.scale(270,150); c.arc(0,-70/150,1,math.pi,2*math.pi); c.restore(); c.close_path(); fill(c,'7d4824')
-rrect(c,-275,-88,550,36,8,'ffcf5a')
-for x in (-200,170): rrect(c,x,-205,34,435,8,'3a3a46')
-rrect(c,-46,-90,92,110,18,'d9a93c'); circ(c,0,-48,16,'221408'); c.rectangle(-7,-44,14,40); fill(c,'221408')
-c.restore()
-glow(c,560,1105,190,'ffe9a0',.7)
-oval(c,330,1420,250,70,'6b4e3a'); oval(c,800,1430,280,80,'604534'); oval(c,560,1450,380,70,'6b4e3a')
-finish(s,'06-chest',vig=.6)
+c.save(); c.translate(600,1430); c.rotate(-.35)
+rrect(c,-270,-92,460,184,80,'2f7f6a',.85); rrect(c,170,-42,130,84,16,'2f7f6a',.85); rrect(c,288,-48,54,96,14,'5a3a1e')
+rrect(c,-230,-68,360,20,10,'ffffff',.3); c.restore()
+shade(c,540,800,1150,.85)
+finish(s,'03-note',texts=[('اگه صندوق تق‌تق کرد،',(530,600),66,(50,28,16,255),3),('اول خوب بشمار!',(530,750),86,(160,30,26,255),3),('ناخدای قبلی',(390,950),46,(100,70,45,255),3)])
+# 4 supplies, top view
+s,c=new(); grad(c,0,H,['223a66','152647','081022']); glow(c,540,760,700,'6fa0e0',.3)
+def shadow(x,y,rx,ry): oval(c,x,y,rx,ry,'000000',.45)
+shadow(570,560,310,62)
+rrect(c,270,330,500,210,60,'8fc4e8',.9); rrect(c,765,390,70,90,14,'8fc4e8'); rrect(c,830,382,46,106,12,'1f64a8'); rrect(c,270,420,500,120,50,'2f86c8')
+rrect(c,420,345,200,180,14,'e8eef5')
+for x,y in ((250,860),(480,890),(365,740)):
+    shadow(x+18,y+112,124,34); circ(c,x,y,112,'5a321a'); circ(c,x-30,y-34,46,'80502c',.7)
+    for dx,dy in ((10,-42),(48,-20),(14,0)): circ(c,x+dx,y+dy,13,'241206')
+shadow(820,960,150,34)
+c.save(); c.translate(800,830); c.rotate(-.5)
+glow(c,0,-230,300,'fff3a0',.6); rrect(c,-55,-80,110,250,26,'b8352c'); poly(c,[(-55,-60),(55,-60),(90,-160),(-90,-160)],'96281f')
+oval(c,0,-160,90,28,'fff6b8'); rrect(c,-18,0,36,60,14,'2a1210'); c.restore()
+shade(c,540,780,1150,.8); finish(s,'04-supplies',texts=[('آب',(520,435),80,(22,62,110,255),0)])
+# 5 leaf shelter in night rain, looking out
+s,c=new(); grad(c,0,1150,['050b18','143456','2a5a7a']); waves(c,980,'0e2a44',20,130,1); grad(c,1080,H,['1c2c34','070d10'])
+glow(c,540,800,560,'a8d8ff',.25); rain(c,520,.38,12)
+for side in (-1,1):
+    x=540+side*540
+    for i in range(7):
+        y=80+i*230; c.move_to(x+side*80,y-160); c.curve_to(540+side*330,y-60,540+side*250,y+90,540+side*(230+i*8),y+260)
+        c.curve_to(540+side*420,y+170,x,y+200,x+side*80,y+120); c.close_path(); fill(c,'0b2a1e' if i%2 else '081f17')
+c.move_to(-50,-50); c.line_to(W+50,-50); c.line_to(W+50,300)
+for i in range(8):
+    x=W-i*150; c.curve_to(x-30,430,x-110,430,x-150,300-(i%2)*40)
+c.close_path(); fill(c,'06170f')
+oval(c,540,1450,190,60,'3a2414'); oval(c,540,1425,170,46,'5a3a20'); oval(c,540,1420,140,32,'3f86b8')
+c.move_to(880,1120); c.curve_to(760,1180,640,1240,540,1300); c.curve_to(690,1330,860,1270,880,1120); fill(c,'1f6a3e')
+c.set_line_width(7); c.set_source_rgba(.7,.88,1,.8); c.move_to(548,1300); c.line_to(540,1415); c.stroke()
+shade(c,540,1100,1250,.75); finish(s,'05-rain',vig=.55)
+# 6 jungle corridor with glowing prints
+s,c=new(); grad(c,0,H,['030a16','0e2c40','05131a']); stars(c,90,500,4)
+circ(c,540,640,105,'eef2d8'); glow(c,540,700,620,'9fd8e8',.4)
+grad(c,860,H,['16333a','040c0e']); poly(c,[(505,860),(575,860),(900,H),(180,H)],'2c4038')
+corridor(c,['1d4a55','143842','0d2730','071820','03090d'],800,11)
+for i in range(10):
+    t=i/9; y=920+t*t*900; x=540+(-1)**i*(14+t*120); r=7+t*38
+    glow(c,x,y,r*2.8,'7de0c0',.3); oval(c,x,y,r*.7,r,'b8ffe0',.9)
+    for k in range(3): circ(c,x+(k-1)*r*.55,y-r*1.25,r*.22,'b8ffe0',.9)
+shade(c,540,900,1300,.7); finish(s,'06-jungle',vig=.55)
+# 7 chest at the end of the path, red light
+s,c=new(); grad(c,0,H,['0c0308','3a0d16','12040a']); glow(c,540,900,780,'ff4a3a',.55)
+grad(c,1000,H,['3a1416','0a0304']); poly(c,[(420,1040),(660,1040),(1000,H),(80,H)],'4a1c1c')
+corridor(c,['641a24','48111b','300a13','1c060c','0a0205'],900,23)
+c.save(); c.translate(540,1080); c.scale(.82,.82)
+glow(c,0,-40,420,'ffc24a',.6)
+rrect(c,-270,-70,540,300,22,'3e1c10'); c.save(); c.scale(270,150); c.arc(0,-70/150,1,math.pi,2*math.pi); c.restore(); c.close_path(); fill(c,'4e2614')
+rrect(c,-275,-92,550,40,8,'ffc850'); glow(c,0,-72,300,'ffe08a',.5)
+for x in (-200,170): rrect(c,x,-205,34,435,8,'1c1c26')
+rrect(c,-46,-90,92,110,18,'c8952c'); circ(c,0,-48,16,'160c04'); c.rectangle(-7,-44,14,40); fill(c,'160c04'); c.restore()
+oval(c,540,1290,330,60,'000000',.45); shade(c,540,1050,1200,.8); finish(s,'07-chest',vig=.5)
