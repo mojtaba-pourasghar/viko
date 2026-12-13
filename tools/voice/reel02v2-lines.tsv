@@ -1,0 +1,43 @@
+V01	Umbriel	whispering	یه شمشیر چوبی... جلوی یه رولور واقعی. این می‌تونه بد تموم بشه.
+Z01	Alnilam	cold	آخرین حرفت؟
+Z02	Alnilam	smug	بدو بدو پسرجون. تا غروب هم نمی‌رسی.
+V02	Umbriel	coughing	آهای! یه کم یواش‌تر! این‌جا صحراست، میدون مسابقه که نیست!
+V03	Umbriel	determined	خیلی خب! پس مسابقه!
+V04	Umbriel	weak	آب... فقط یه قطره...
+W05	Orus	polite	سلام! من آقای کرکسم، این هم خانمم. منتظر مشتری‌ایم.
+W06	Kore	calm	عزیزم، این یکی افتاد. تازه‌ست!
+W07	Orus	curious	مرده‌ست؟
+W08	Kore	dry	بو کن.
+W09	Orus	delighted	بوی ماجراجو می‌ده... یعنی تازه‌ست!
+W10	Umbriel	shouting	تازه نیستم! زنده‌ام!
+W11a	Orus	screaming	زنده‌ست! دردسر!
+W11b	Kore	screaming	زنده‌ست! دردسر!
+W12	Kore	shouting	گفتم زنده‌ها دردسرن!
+W13	Charon	grumpy	هی! دست نزن! این کاغذ روی من نشسته، یعنی مال منه!
+W14	Umbriel	angry	اون مال پدربزرگمه! بده به من!
+W15	Charon	threatening	یه قدم دیگه بیای، خارام رو شلیک می‌کنم!
+W16	Umbriel	mocking	خار؟ تو که فقط یه گیاهی!
+W17	Charon	offended	گیاه؟! من یه سربازم!
+Z03	Alnilam	pained	آآآی! کی این‌جا کاکتوس کاشته؟!
+W18	Umbriel	laughing	حقش بود!
+W19	Charon	grumpy	خنده‌دار نیست! ده سال کاشتمشون!
+W20	Umbriel	excited	شهر! آب! سایه!
+W21	Fenrir	enthusiastic	بیا بیا! بهترین آبِ صحرا! فقط پنج دقیقه راه!
+W22	Umbriel	shouting	وایسا!
+W23	Fenrir	hurried	نه نه! امروز تعطیلیم!
+Z04	Alnilam	dry	آب؟... نه. دروغه. همیشه همین‌طوره.
+W24	Fenrir	shouting	...ولی امروز مجانیه! بدوید! تخفیف داریم!
+W25	Umbriel	angry	هی! اون کاغذ مال منه!
+Z05	Alnilam	cold	شمشیر چوبی؟ جدی؟ زود تموم می‌شه.
+W26	Umbriel	panicking	وایسا وایسا! من فقط یه شمشیر چوبی دارم!
+W27	Umbriel	furious	کلاه پدربزرگم!!!
+W28	Umbriel	stunned	...این چوبی بود! همیشه چوبی بود! چرا کسی بهم نگفت؟!
+Z06	Alnilam	shaken	...اون چوبی نبود.
+W29	Umbriel	thrilled	یک! دو! سه! چهار! پنج! شیش!
+Z07	Alnilam	nervous	...یه لحظه صبر کن.
+W30	Umbriel	smug	تموم شد؟
+Z08	Alnilam	furious	من که گفتم اسب رو نگه دار!
+W31	Umbriel	panting	اون کشتی!
+W32	Umbriel	sincere	بیا با هم بپریم. فقط امروز.
+Z09	Alnilam	grudging	فقط امروز. فردا دشمنیم.
+W33	Umbriel	energetic	برای دیدن بخش بعدی، فالو کنید!

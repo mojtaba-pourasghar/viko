@@ -24,6 +24,21 @@ import shapes as SH
 ART = E.ART
 def S(rel): return E.load_rgba(os.path.join(ART, rel))
 SC = Cam(W / 2, H / 2, 1.0)
+# rule 19: VIKO_FMT=yt renders the same shots at 1920x1080. Every camera keeps the scene height it showed in the reel
+# (zoom x ZK) and opens up sideways, so the set is seen wider instead of cropped; screen-space overlays (cards, the map
+# close-ups) are laid out in reel coordinates and mapped into the centre of the wide frame (OVM / VX / VY).
+YT = W > H
+ZK = H / 1920
+CK = 0.75 if YT else 1.0                       # cards are scaled less than ZK so they stay readable
+OVM = M3(W / 2 - 540 * ZK, 0, 0, ZK)
+def VX(x): return W / 2 + (x - 540) * ZK
+def VY(y): return y * ZK
+def YCam(name, cx, cy, z, sh=(0, 0)):
+    from bgs import bg_size
+    bw, bh = bg_size(name); bw = bw * 1920 / bh
+    z = z * ZK
+    if YT: cx = clamp(cx, W / z / 2, bw - W / z / 2)
+    return Cam(cx, cy, z, sh)
 TIM = json.load(open(os.environ.get("TIMING", "/tmp/v4/timing.json")))
 VD, ENV = TIM["dur"], TIM["env"]          # seconds, rms envelope @30fps (0..1)
 
@@ -125,7 +140,7 @@ def blur(f, k=4):
     return cv2.resize(sm, (W, H), interpolation=cv2.INTER_LINEAR)
 
 def bgb(name, cx, cy, z=1.0, b=3.0, sh=(0, 0)):
-    cam = Cam(cx, cy, z, sh); return blur(render_bg(name, cam), b), cam
+    cam = YCam(name, cx, cy, z, sh); return blur(render_bg(name, cam), b), cam
 
 def flat(col):
     f = np.zeros((H, W, 3), np.uint8); f[:] = col; return f
@@ -263,7 +278,7 @@ def k5(t, d):   # freeze + rewind to "this morning"
     for i in range(8):   # rewind streaks
         y = int((i * 263 + t * 2600) % H); cv2.line(f, (0, y), (W, y), (230, 230, 230), 3, cv2.LINE_AA)
     a = clamp((t - 0.2) / 0.25)
-    if a > 0: E.draw_card(f, ["امروز صبح..."], W / 2, H / 2 - 300, scale=0.8 * (0.85 + 0.15 * ease(a)), alpha=a, size=100, rot=-3)
+    if a > 0: E.draw_card(f, ["امروز صبح"], W / 2, VY(660), scale=CK * 0.8 * (0.85 + 0.15 * ease(a)), alpha=a, size=100, rot=-3)
     return f
 
 # Seq 1 — the boot that never steps
@@ -325,14 +340,14 @@ def b3(t, d):
     # title card (handwritten-style Persian), lands after the line
     a = clamp((u - 1.6) / 0.3)
     if a > 0:
-        E.draw_card(f, ["ویکو", "تکه‌ی اول"], W / 2, 380, scale=0.75 * (0.8 + 0.2 * ease(a)), alpha=a, size=96)
+        E.draw_card(f, ["ویکو", "تکه‌ی اول"], W / 2, VY(380) + 40 * YT, scale=CK * 0.75 * (0.8 + 0.2 * ease(a)), alpha=a, size=96)
     return f
 
 # Seq 3 — flashback: grandpa's promise
 ROOM_CAM = (2250, 1080)
 def room(z, cx=None, cy=None, season=None, t=0.0, b=2.5):
     cx = cx or ROOM_CAM[0]; cy = cy or ROOM_CAM[1]
-    cam = Cam(cx, cy, z)
+    cam = YCam("bg-room", cx, cy, z)
     f = render_bg("bg-room", cam)
     if season:
         hsv = cv2.cvtColor(f, cv2.COLOR_BGR2HSV)
@@ -429,7 +444,7 @@ def d1(t, d):
     tk = talkpose(SHOTS_T(t), ["V13"])
     viko(f, cam, 1330, 1730, s=3.0, sit=0.55, lean=8, armR=(60, 40), armL=(30, 20), front=(False, True), tk=tk)
     a = clamp((u - 0.3) / 0.3) * (1 - clamp((u - 1.25) / 0.2))
-    if a > 0: blit(f, note_paper(), M3(W / 2, 520, 0, 0.8) @ M3(-note_paper().shape[1] / 2, -note_paper().shape[0] / 2), a)
+    if a > 0: blit(f, note_paper(), OVM @ M3(540, 520, 0, 0.8) @ M3(-note_paper().shape[1] / 2, -note_paper().shape[0] / 2), a)
     grade(f, "saloon"); return f
 
 def d2(t, d):
@@ -483,20 +498,21 @@ def e3(t, d):
     spr = S("rig2/props/paper-map.png")
     hgt = 440 * (0.3 + 0.7 * unfold)
     k = hgt / spr.shape[0]
-    M = M3(W / 2, 820, -3 + 3 * unfold, k * unfold + 0.01, k) @ M3(-spr.shape[1] / 2, -spr.shape[0] / 2)
-    glow(f, W / 2, 820, 900, (120, 210, 255), 0.5 * unfold)
+    M = OVM @ M3(540, 820, -3 + 3 * unfold, k * unfold + 0.01, k) @ M3(-spr.shape[1] / 2, -spr.shape[0] / 2)
+    glow(f, W / 2, VY(820), 900 * ZK, (120, 210, 255), 0.5 * unfold)
     blit(f, spr, M)
     # glowing circles pulse (first one half drawn)
     if unfold > 0.95:
         for i in range(9):
-            x = W / 2 - spr.shape[1] * k / 2 + spr.shape[1] * k * (0.08 + i * 0.104); y = 820 - hgt * 0.26
+            x = VX(540 - spr.shape[1] * k / 2 + spr.shape[1] * k * (0.08 + i * 0.104)); y = VY(820 - hgt * 0.26)
             a = 0.5 + 0.5 * math.sin(t * 4 + i * 0.6)
-            glow(f, x, y, 40, (120, 220, 255), 0.6 * a)
+            glow(f, x, y, 40 * ZK, (120, 220, 255), 0.6 * a)
     # Viko's hands holding the edges
     for sx in (-1, 1):
-        cv2.circle(f, (int(W / 2 + sx * spr.shape[1] * k * unfold / 2), 880), 30, E.INK, -1, cv2.LINE_AA)
-        cv2.circle(f, (int(W / 2 + sx * spr.shape[1] * k * unfold / 2), 880), 24, (250, 250, 250), -1, cv2.LINE_AA)
-        cv2.line(f, (int(W / 2 + sx * spr.shape[1] * k * unfold / 2), 905), (int(W / 2 + sx * 260), H), E.INK, 9, cv2.LINE_AA)
+        hx = int(VX(540 + sx * spr.shape[1] * k * unfold / 2))
+        cv2.circle(f, (hx, int(VY(880))), int(30 * ZK), E.INK, -1, cv2.LINE_AA)
+        cv2.circle(f, (hx, int(VY(880))), int(24 * ZK), (250, 250, 250), -1, cv2.LINE_AA)
+        cv2.line(f, (hx, int(VY(905))), (int(VX(540 + sx * 260)), H), E.INK, max(4, int(9 * ZK)), cv2.LINE_AA)
     grade(f, "saloon"); return f
 
 def e4(t, d):
@@ -553,10 +569,10 @@ def f2(t, d):  # tilt up from boots to hat, backlit in the doorway
     u = ease(clamp(t / (d - 0.4)))
     cy = lerp(1650, 1150, u)
     f, cam = zago_in_door(t, 2.2, 2780, cy, 3.2, 2780, 1640, idle=0.6)
-    glow(f, W / 2, 300, 900, (180, 230, 255), 0.35)
+    glow(f, W / 2, VY(300), 900 * ZK if not YT else 700, (180, 230, 255), 0.35)
     grade(f, "dark")
     a = clamp((t - (d - 1.4)) / 0.25)          # name card: who is he?
-    if a > 0: E.draw_card(f, ["زاگو", "دزد نقشه‌ها"], W / 2, 330, scale=0.7 * (0.85 + 0.15 * ease(a)), alpha=a, size=96, rot=3)
+    if a > 0: E.draw_card(f, ["زاگو", "دزد نقشه‌ها"], W / 2, VY(330) + 30 * YT, scale=CK * 0.7 * (0.85 + 0.15 * ease(a)), alpha=a, size=96, rot=3)
     return f
 
 def f3(t, d):
@@ -613,14 +629,14 @@ def g1(t, d):
     spr = S("rig2/props/paper-map.png"); blank = S("rig2/props/paper-blank.png")
     run_ = clamp((u - 0.3) / 1.4)
     k = 260 / spr.shape[0]
-    M = M3(W / 2, 760, 4 * math.sin(u * 20) * (u > 0.2), k) @ M3(-spr.shape[1] / 2, -spr.shape[0] / 2)
-    blit(f, blank, M3(W / 2, 760, 0, 260 / blank.shape[0], 260 / blank.shape[0] * spr.shape[1] / blank.shape[1] * blank.shape[0] / spr.shape[0] * spr.shape[0] / blank.shape[0]) @ M3(-blank.shape[1] / 2, -blank.shape[0] / 2))
+    M = OVM @ M3(540, 760, 4 * math.sin(u * 20) * (u > 0.2), k) @ M3(-spr.shape[1] / 2, -spr.shape[0] / 2)
+    blit(f, blank, OVM @ M3(540, 760, 0, 260 / blank.shape[0], 260 / blank.shape[0] * spr.shape[1] / blank.shape[1] * blank.shape[0] / spr.shape[0] * spr.shape[0] / blank.shape[0]) @ M3(-blank.shape[1] / 2, -blank.shape[0] / 2))
     blit(f, spr, M, 1 - run_)
     # Zago's magenta hands
     for sx in (-1, 1):
-        x = W / 2 + sx * spr.shape[1] * k / 2
-        cv2.line(f, (int(x), 800), (int(x + sx * 120), H), E.INK, 12, cv2.LINE_AA)
-        cv2.circle(f, (int(x), 790), 34, E.INK, -1, cv2.LINE_AA); cv2.circle(f, (int(x), 790), 27, (250, 250, 250), -1, cv2.LINE_AA)
+        x = VX(540 + sx * spr.shape[1] * k / 2)
+        cv2.line(f, (int(x), int(VY(800))), (int(x + sx * 120 * ZK), H), E.INK, max(5, int(12 * ZK)), cv2.LINE_AA)
+        cv2.circle(f, (int(x), int(VY(790))), int(34 * ZK), E.INK, -1, cv2.LINE_AA); cv2.circle(f, (int(x), int(VY(790))), int(27 * ZK), (250, 250, 250), -1, cv2.LINE_AA)
     rng = np.random.default_rng(1)
     for i in range(60):
         a0 = rng.uniform(0, 1) * 0.7; p = clamp((run_ - a0) / 0.3)
@@ -746,7 +762,7 @@ def i2(t, d):
     if u > 0.4:
         c = SH.follow_card("بخش بعدی")
         a = clamp((u - 0.4) / 0.25)
-        blit(f, c, M3(W / 2 + 180, 330, 0, 0.75 * (0.85 + 0.15 * a)) @ M3(-c.shape[1] / 2, -c.shape[0] / 2), a)
+        blit(f, c, M3(W / 2 + 180 * (1 + YT), VY(330) + 40 * YT, 0, CK * 0.75 * (0.85 + 0.15 * a)) @ M3(-c.shape[1] / 2, -c.shape[0] / 2), a)
     grade(f, "vivid"); return f
 
 # ------------------------------------------------------------------ frame
@@ -766,7 +782,7 @@ def frame(T):
             if a0 <= T <= a1:
                 al = min(clamp((T - a0) / 0.12), clamp((a1 - T) / 0.12))
                 sp = sub_sprite(lid)
-                blit(f, sp, M3(W / 2 - sp.shape[1] / 2, 1330 - sp.shape[0] / 2), al)
+                blit(f, sp, M3(W / 2 - sp.shape[1] / 2, (H - 130 if YT else 1330) - sp.shape[0] / 2), al)
     return f
 
 def render_chunk(args):

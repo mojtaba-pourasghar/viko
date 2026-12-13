@@ -14,7 +14,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 ART = os.path.join(ROOT, "art")
 FONTS = os.path.join(ROOT, "tools", "fonts")
-W, H, FPS = 1080, 1920, 30
+# VIKO_FMT=yt -> YouTube 1920x1080 (bible rule 19); default = Instagram reel 1080x1920
+W, H, FPS = (1920, 1080, 30) if os.environ.get("VIKO_FMT") == "yt" else (1080, 1920, 30)
 PAD = 700
 INK = (20, 35, 58)  # BGR of #3A2314
 IDLE_T = 0.0  # set per frame: tiny breathing/sway so a standing character is never frozen
@@ -68,7 +69,7 @@ def bg_image(name):
         if os.path.exists(p):
             break
     im = cv2.imread(p)
-    s = H / im.shape[0]
+    s = 1920 / im.shape[0]   # scene space is always 1920 tall (reel and YouTube)
     im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     im = cv2.copyMakeBorder(im, PAD, PAD, PAD, PAD, cv2.BORDER_REPLICATE)
     _cache[key] = im

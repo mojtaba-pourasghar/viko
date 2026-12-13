@@ -32,7 +32,7 @@ def bg_image(name):
         if os.path.exists(q): p = q; break
     im = cv2.imread(p, cv2.IMREAD_COLOR)
     im = _fix(name, im)
-    s = H / im.shape[0]
+    s = 1920 / im.shape[0]   # scene space is always 1920 tall (reel and YouTube)
     im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_CUBIC)
     im = cv2.copyMakeBorder(im, PAD, PAD, PAD, PAD, cv2.BORDER_REPLICATE)
     E._cache[key] = im
