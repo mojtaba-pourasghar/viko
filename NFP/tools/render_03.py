@@ -218,7 +218,7 @@ def scene(s, t, T, end=None):
             if 0 <= q - off < .45: blit(f, *textl('تق', 900 - j * 70, 110, YEL), op=1 - (q - off) / .45)
     else:
         f = camera('22-room', 2.0 + .1 * p, cx=540, cy=640, dy=300)
-        o = f.copy(); whale(o, 520, 1180, .42, t, spout=abs(math.sin(t * 1.8)))
+        o = f.copy(); whale(o, 520, 1285, .42, t, spout=abs(math.sin(t * 1.8)))
         f = cv2.addWeighted(o, .9, f, .1, 0)
         blit(f, *textl('پایان', 330, 130, YEL), op=ease((t - .2) / .5))
         last = 'n20' if end == 'instagram' else 'n21'
