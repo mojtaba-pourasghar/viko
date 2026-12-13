@@ -1,5 +1,44 @@
 # مجوز صداها — قسمت ۱
 
+## بخش ۲ «ظهر در شهر مرده» (۱۳ دسامبر) — `part-02.mp4`
+
+### گفتار (Google AI Studio، `gemini-3.8-flash-lite-tts`)
+| نقش | صدا | پردازش |
+|---|---|---|
+| ویکو | Umbriel | ۸٪ تندتر |
+| آقای کرکس | Orus | ۸٪ تندتر |
+| خانم کرکس | Kore | ۸٪ تندتر |
+| کاکتوس پیر | Charon | کمی بم‌تر و کندتر، لرزش ملایم |
+| شهر سراب | Fenrir | بم‌تر، پژواک و کُروس |
+| زاگو | بی‌کلام | — |
+
+### Freesound (همه CC0 1.0) — تازه در بخش ۲
+| شناسه | عنوان | سازنده |
+|---|---|---|
+| [393857](https://freesound.org/s/393857/) | cartoon horse gallop.wav | martian |
+| [149024](https://freesound.org/s/149024/) | Horse_Whinny.wav | foxen10 |
+| [347036](https://freesound.org/s/347036/) | horse's whinny | Kubuzz |
+| [572216](https://freesound.org/s/572216/) | Giant Wings Flapping.mp3 | shatterstars |
+| [581594](https://freesound.org/s/581594/) | Sword draw unsheathe | SamsterBirdies |
+| [842171](https://freesound.org/s/842171/) | Basic Metal Clang Free | AardsReal |
+| [438640](https://freesound.org/s/438640/) | G39-23-Steam Hiss.wav | craigsmith |
+| [118068](https://freesound.org/s/118068/) | Whip Cracks.WAV | G.Lamont |
+| [392975](https://freesound.org/s/392975/) | Ricochet 2.wav | morganpurkis |
+| [554655](https://freesound.org/s/554655/) | bec low bell solo.wav | HMTSCCSound |
+| [517633](https://freesound.org/s/517633/) | SLIDE WHISTLE - 1 | SamuelGremaud |
+| [151068](https://freesound.org/s/151068/) | Beretta M9 hammer click | vabadus |
+| [543235](https://freesound.org/s/543235/) | gun cocking.WAV | myfreesoundaccount1998 |
+| [855095](https://freesound.org/s/855095/) | Unusual Crow Caw Call 1 | qubodup |
+| [855096](https://freesound.org/s/855096/) | Unusual Crow Caw Call 2 | qubodup |
+| [403002](https://freesound.org/s/403002/) | classic dizzy take slide whistle.wav | martian |
+
+از بخش ۱ هم استفاده شد: 181252، 666249، 813355، 480613، 802579، 877978، 811115، 880771، 163383، 179312، 510496، 458398، 882266 (جدول پایین).
+
+### موسیقی
+اصیل و سنتزشده با `tools/audio02.py`، بدون هیچ ساز بادی برنجی: بانجو، گیتار آکوستیک و کنترباس (Karplus-Strong)، ویولن، سازدهنی، سوت (تم ویکو)، زنگ، کف، طبل؛ ۱۴۰ تا ۱۷۰ ضرب. «بنگ» کارتونی سنتزی با پژواک.
+
+---
+
 ## بخش ۱ «امروز می‌رم!» (نسخه‌ی ۴، ۱۳۴ ثانیه، ۱۲ دسامبر) — `part-01.mp4`
 
 ### گفتار (Google AI Studio)
