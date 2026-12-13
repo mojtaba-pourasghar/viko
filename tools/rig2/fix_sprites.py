@@ -4,7 +4,7 @@
   (the cut left the paper inside transparent);
 - all sprites: peel off near-white pixels connected to the transparent outside (white halo),
   then recolour any remaining pure-white paper pixels cream."""
-import cv2, glob, numpy as np
+import cv2, glob, sys, numpy as np
 CREAM = np.array([212, 236, 247], np.uint8)  # BGR warm paper
 
 def white(im):
@@ -20,7 +20,7 @@ def peel(im, it=8):
         im[kill, 3] = 0
     return im
 
-for p in sorted(glob.glob("art/rig2/**/*.png", recursive=True)):
+for p in sorted(glob.glob((sys.argv[1] if len(sys.argv) > 1 else "art/rig2") + "/**/*.png", recursive=True)):
     im = cv2.imread(p, -1)
     paper = "/paper-" in p
     if paper:

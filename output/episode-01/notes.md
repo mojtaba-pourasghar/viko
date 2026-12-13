@@ -126,3 +126,9 @@
 3. `REAL_AMB=1 python3 tools/audio01.py /tmp/work/music_sfx.wav`
 4. `python3 tools/mix01.py /tmp/work/music_sfx.wav <vo> <freesound> /tmp/work/mix.wav`
 5. ffmpeg: ویدئو کپی، صدا با `loudnorm=I=-14:TP=-1.5` و AAC.
+
+## بخش ۳ «دریا، شب و چهارراه» (۱۳ دسامبر)
+- `part-03.mp4` (۱۰۸۰×۱۹۲۰) و `part-03-youtube.mp4` (۱۹۲۰×۱۰۸۰)، ۱۹۵٫۵ ثانیه (هدف ۱۸۸±۱۰)، ۸۷ نما، ۴۹ خط؛ `part-03.srt`؛ `shots-part-03.csv` و `shots-part-03-youtube.csv` (قانون ۱۶: بدون دو نمای پشت‌سرهم هم‌اندازه و هم‌زاویه، WS ٪۳۰ زمان، CU+ECU ٪۲۳).
+- متن گفتار با اعراب کامل تهرانی؛ هر خط ۲ برداشت، رونویسی با اعراب و انتخاب بهتر (`tools/voice/reel03-picks.tsv`). ۳۷ برداشت با مدل ضعیف‌تر `gemini-3-flash-preview` رونویسی شدند چون سهمیه‌ی بقیه تمام شد.
+- بلندی ‎−14.2 LUFS، اوج ‎−4.3 dBFS.
+- کم: دست ویکو در نمای لیانا (s68) به خود لیانا نمی‌رسد؛ لیانا به کلاه می‌رسد. کارت‌ها با Lalezar است، نه دست‌خط. صدای کوسه (Rasalgethi) کمی رباتیک است.

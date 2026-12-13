@@ -175,3 +175,37 @@ Vazirmatn (SIL OFL 1.1) برای زیرنویس؛ Lalezar (OFL) برای کار�
 
 ### فونت‌ها
 Vazirmatn (SIL OFL 1.1، `tools/fonts/OFL-Vazirmatn.txt`) برای زیرنویس؛ Lalezar (OFL) برای کارت «قسمت بعد».
+
+
+## بخش ۳ «دریا، شب و چهارراه» (`part-03.mp4`، `part-03-youtube.mp4`)
+همه از Freesound با مجوز **CC0** (بدون نیاز به ذکر نام؛ برای شفافیت آمده‌اند).
+
+| شناسه | عنوان | سازنده | کاربرد |
+|---|---|---|---|
+| [135931](https://freesound.org/s/135931/) | jungle birds.wav | mlsprovideos | پرندگان جنگل |
+| [163383](https://freesound.org/s/163383/) | Heavy Breathing | Under7dude | نفس در سکوت بعد از خاموش شدن آتش |
+| [166710](https://freesound.org/s/166710/) | seagull 2 fx.wav | Snapper4298 | مرغ دریایی |
+| [181252](https://freesound.org/s/181252/) | a gentle breeze, wind 3 | mario1298 | باد چهارراه |
+| [194364](https://freesound.org/s/194364/) | Thunder Clap OWB KY 441x16.wav | Dave Welsh | رعد طوفان |
+| [273458](https://freesound.org/s/273458/) | Eraser.wav | Deathbygeko | پاک‌کن صورتی نمای آخر |
+| [331435](https://freesound.org/s/331435/) | Storm at Sea | Codeine | طوفان دریا |
+| [423811](https://freesound.org/s/423811/) | Match strike 03 | scalywhale | کبریت زاگو |
+| [431851](https://freesound.org/s/431851/) | onegentlewavecrash_at30secs.wav | nofeedbak | موجی که آتش را خاموش می‌کند |
+| [442773](https://freesound.org/s/442773/) | Big Water Splash | qubodup | افتادن در آب |
+| [500143](https://freesound.org/s/500143/) | liner mooring hawsers creak, gangplank groans.WAV | phonoflora | غژغژ طناب و تخته |
+| [513938](https://freesound.org/s/513938/) | Writing - pencil on paper | magnus1906 | مداد نمای آخر |
+| [536935](https://freesound.org/s/536935/) | Campfire.wav | Defaultv | آتش شب |
+| [578524](https://freesound.org/s/578524/) | Calm ocean waves | SamsterBirdies | موج آرام |
+| [581594](https://freesound.org/s/581594/) | Sword draw unsheathe | SamsterBirdies | بیرون کشیدن شمشیر |
+| [588625](https://freesound.org/s/588625/) | Monkey noise (imitation) 3 | wilika2 | میمون‌ها |
+| [669457](https://freesound.org/s/669457/) | SFX_wood_cracking.wav | EricsSoundschmiede | شکستن دکل |
+| [773004](https://freesound.org/s/773004/) | honda-monkey-sound-9 | jonatantevaniemi | میمون‌ها |
+| [802579](https://freesound.org/s/802579/) | Creaking Floorboards 07 | qubodup | عرشه |
+| [811115](https://freesound.org/s/811115/) | kicking chairs 1 | Logicogonist | زد و خورد |
+| [842171](https://freesound.org/s/842171/) | Basic Metal Clang Free | AardsReal | برخورد قلاب و شمشیر |
+| [869302](https://freesound.org/s/869302/) | a burp from a man | Belizarius | آروغ کوسه |
+| [877978](https://freesound.org/s/877978/) | Whoosh Fast Pass-By | Qvantor | ووش‌ها، لیانا |
+| [880771](https://freesound.org/s/880771/) | Sparkle Burst | Qvantor | برق شمشیر و کارت‌ها |
+| [882289](https://freesound.org/s/882289/) | Cartoon Bonk Head Hit | Qvantor | برخورد با تنه‌ی درخت |
+
+موسیقی بخش ۳ (آکاردئون، ویولن، کنترباس، گیتار، بانجو، سوت، سازدهنی، وودبلاک، طبل؛ بدون ساز بادی برنجی) با `tools/audio03.py` سنتز شده و ملودی‌ها اصیل‌اند.

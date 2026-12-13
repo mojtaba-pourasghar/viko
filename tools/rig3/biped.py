@@ -33,6 +33,26 @@ ZAGO = dict(name="zago", body=hexc("#D02E8C"), belt=hexc("#2A2422"), head=hexc("
             sh_y=-120, sh_x=24, up=27, fore=25, hand_r=7.0, limb_w=4.0, head_w=54, head_h=66, neck=6,
             shoe_l=36, shoe_h=24, hat_w=104, hat_h=86, crown_w=50, crown_h=80)
 
+# part 3 cast: same construction, different costume pieces (body_kind round = big egg + bands/belt)
+CAPTAIN = dict(name="captain", body=hexc("#A9232A"), belt=hexc("#7A4A22"), head=hexc("#FBF7F2"), shoe=hexc("#2A2422"),
+               hat=hexc("#2E2A2C"), band=hexc("#D8382E"), hand=hexc("#FBF7F2"), hat_kind="tricorn", body_kind="round", hook="N",
+               thigh=26, shin=26, hip_y=-52, hip_x=17, body_w=112, body_h=92, body_y=-96, waist=-96,
+               sh_y=-128, sh_x=40, up=33, fore=30, hand_r=7.5, limb_w=4.6, head_w=66, head_h=74, neck=6,
+               shoe_l=36, shoe_h=16, hat_w=150, hat_h=46, crown_w=78, crown_h=40)
+KALLEPA = dict(name="kallepa", body=hexc("#3E8E5A"), stripe=hexc("#F2D24A"), head=hexc("#FBF7F2"), shoe=hexc("#2A2422"),
+               hat=hexc("#E57FB0"), band=hexc("#F7E25A"), hand=hexc("#FBF7F2"), hat_kind="floppy", body_kind="round",
+               thigh=20, shin=20, hip_y=-40, hip_x=11, body_w=64, body_h=62, body_y=-70, waist=-72,
+               sh_y=-92, sh_x=24, up=22, fore=21, hand_r=6.0, limb_w=3.6, head_w=50, head_h=56, neck=5,
+               shoe_l=26, shoe_h=13, hat_w=108, hat_h=40, crown_w=52, crown_h=30)
+def PIRATE(col, stripe=(250, 250, 250)):
+    return dict(name="pirate", body=col, stripe=stripe, head=hexc("#FBF7F2"), shoe=hexc("#2A2422"), hat=col, band=None,
+                hand=hexc("#FBF7F2"), hat_kind="bandana", body_kind="round",
+                thigh=27, shin=27, hip_y=-54, hip_x=16, body_w=98, body_h=94, body_y=-100, waist=-100,
+                sh_y=-130, sh_x=36, up=32, fore=30, hand_r=7.5, limb_w=4.4, head_w=62, head_h=70, neck=6,
+                shoe_l=34, shoe_h=16, hat_w=78, hat_h=30, crown_w=70, crown_h=36)
+PIRATES = [PIRATE(hexc("#D3302E")), PIRATE(hexc("#2F6FC0")), PIRATE(hexc("#2B2628"), hexc("#55504E"))]
+ZAGO_LEAF = dict(ZAGO, hat_kind="leaf", hat=hexc("#4E9A3A"), hat_w=96, hat_h=70, crown_w=60, crown_h=64)
+
 VIEW_W = {"f": 1.0, "q": 0.9, "s": 0.74, "b": 0.9}
 
 # ---------------------------------------------------------------- geometry helpers
@@ -114,6 +134,45 @@ def draw_hat(pen, D, view, base, ang, lag):
         else: pen.poly(T(band), shade(D["band"], 0.85))
         front = ellipse_pts(0, 6, bw, bh, 40, 0, 180) if view != "s" else brim
         pen.poly(T(front + ([(-bw / 2, 6)] if view != "s" else [])), D["hat"] if view != "b" else shade(D["hat"], 0.9))
+    elif D["hat_kind"] == "tricorn":                  # Captain Hook: black tricorn with curled tips + red feather
+        sq_ = {"f": 1.0, "q": 0.92, "s": 0.7, "b": 0.92}[view]; o = {"f": 0, "q": 8, "s": 16, "b": -8}[view]
+        pts = [(-w / 2 * sq_, -4), (-w / 2 * sq_ - 10, -26), (-w / 2 * sq_ + 6, -34), (-w * 0.28 * sq_ + o, -ch * 0.9), (o, -ch - 8),
+               (w * 0.28 * sq_ + o, -ch * 0.9), (w / 2 * sq_ - 6, -34), (w / 2 * sq_ + 10, -26), (w / 2 * sq_, -4), (o, 6)]
+        if view != "b":
+            fe = [(w * 0.18 * sq_ + o, -ch * 0.9), (w * 0.30 * sq_ + o + 14, -ch - 34), (w * 0.40 * sq_ + o + 26, -ch - 50),
+                  (w * 0.36 * sq_ + o + 8, -ch - 20)]
+            pen.poly(T(fe), D["band"])
+        pen.poly(T(pts), D["hat"])
+        pen.poly(T([(-w * 0.36 * sq_, -10), (o, -4), (w * 0.36 * sq_, -10), (o, -14)]), shade(D["hat"], 1.8), ink=False)
+    elif D["hat_kind"] == "bandana":                  # pirates: bandana knotted at the back, two flapping tails
+        hw_ = D["head_w"] * 0.52; o = {"f": 0, "q": 6, "s": 10, "b": -6}[view]
+        cap = [(-hw_, 14), (-hw_ * 0.95, -10), (-hw_ * 0.5 + o * 0.3, -30), (o * 0.5, -34), (hw_ * 0.5 + o * 0.3, -30), (hw_ * 0.95, -10), (hw_, 14)]
+        if view != "f":
+            kx = -hw_ * (0.95 if view != "b" else -0.9)
+            fl = lag[2] * 1.5
+            for j, (dy_, ln) in enumerate(((0, 34), (8, 28))):
+                tail = [(kx, 2 + dy_), (kx - 24 - j * 4, -8 + dy_ + fl), (kx - ln, -2 + dy_ + fl * 1.4), (kx - 12, 10 + dy_)]
+                pen.poly(T(tail), shade(D["hat"], 0.85))
+        pen.poly(T(cap), D["hat"])
+    elif D["hat_kind"] == "floppy":                   # Kalle-pa: soft wide hat, brim droops and wobbles, a big flower
+        o = {"f": 0, "q": 6, "s": 10, "b": -6}[view]; wob = lag[2] * 2.2
+        brim = [(-w / 2, 10 + wob), (-w * 0.3, -2), (w * 0.3, -2), (w / 2, 12 - wob), (w * 0.3, 14), (-w * 0.3, 14)]
+        pen.poly(T(brim), shade(D["hat"], 0.88))
+        crown = [(-cw / 2 + o, 2)] + [(o + cw / 2 * math.cos(math.radians(an)), -ch * math.sin(math.radians(an)) * 0.9 - 2) for an in range(180, -1, -15)] + [(cw / 2 + o, 2)]
+        pen.poly(T(crown), D["hat"])
+        if view != "b":
+            fc = (o + cw * 0.3, -ch * 0.45)
+            for k_ in range(5):
+                a_ = k_ * 72 + 20 * math.sin(lag[2] * 0.3)
+                pen.poly(T(ellipse_pts(fc[0] + 9 * math.cos(math.radians(a_)), fc[1] + 9 * math.sin(math.radians(a_)), 13, 13, 14)), (255, 255, 255))
+            pen.poly(T(ellipse_pts(fc[0], fc[1], 10, 10, 12)), D["band"])
+    elif D["hat_kind"] == "leaf":                     # Zago's new hat: big leaves tied into a cone (after the shark ate his)
+        tip = {"f": 0, "q": 12, "s": 18, "b": -12}[view]
+        for j, sd in enumerate((-1, 1, 0)):
+            lf = [(sd * cw * 0.55, 6), (sd * cw * 0.62 + tip * 0.2, -ch * 0.35), (sd * cw * 0.2 + tip * 0.8, -ch * (0.92 if sd else 1.05)),
+                  (sd * cw * 0.05 + tip * 0.5, -ch * 0.4), (sd * -cw * 0.25, 6)]
+            pen.poly(T(lf), shade(D["hat"], 0.85 if sd else 1.0))
+            pen.poly(T([(sd * cw * 0.15, 4), (sd * cw * 0.2 + tip * 0.7, -ch * 0.8)]), None, closed=False)
     else:                                             # Zago: black cone with tilted tip + brim
         bh = {"f": 14, "q": 20, "s": 10, "b": 20}[view]
         tip = {"f": 0, "q": 14, "s": 22, "b": -14}[view]
@@ -143,7 +202,8 @@ def biped(f, cam, D, X, Y, s=3.0, flip=1, view="q", pose=None, held=None, tint=N
     waist = (0, D["waist"])
     def chestT(pt):                                   # chest-local -> body-local (rotate around waist)
         r = rot((pt[0] - waist[0], pt[1] - waist[1]), bend); return (waist[0] + r[0], waist[1] + r[1])
-    sxf = D["body_w"] / 2 - 3 if D["name"] == "viko" else D["sh_x"]
+    BK = D.get("body_kind", "egg" if D["name"] == "viko" else "cone")
+    sxf = D["body_w"] / 2 - 3 if BK == "egg" else D["sh_x"]
     shN = chestT((sxf * (0.55 if view == "q" else 0.15 if view == "s" else 1.0), D["sh_y"]))
     shF = chestT((-sxf * (0.85 if view == "q" else 0.15 if view == "s" else 1.0), D["sh_y"]))
     if view == "b": shN, shF = shF, shN
@@ -165,22 +225,42 @@ def biped(f, cam, D, X, Y, s=3.0, flip=1, view="q", pose=None, held=None, tint=N
         if view == "f": L *= 0.62
         if view == "b": L *= 0.7
         fwd = 0.25 if view in ("f", "b") else 0.62
-        pts = ellipse_pts(L * (fwd - 0.5) * 0.9, -Hs * 0.45, L, Hs, 28) if D["name"] == "viko" else \
+        pts = ellipse_pts(L * (fwd - 0.5) * 0.9, -Hs * 0.45, L, Hs, 28) if BK != "cone" else \
             [(-L * 0.35, 0), (-L * 0.35, -Hs * 1.05), (L * 0.1, -Hs * 1.05), (L * 0.12, -Hs * 0.5), (L * 0.62, -Hs * 0.35), (L * 0.66, 0)]
         sc = D["shoe"] if not far else shade(D["shoe"], alpha_far)
         pen.poly([(foot[0] + rot(q, tilt)[0], foot[1] + 4 + rot(q, tilt)[1]) for q in pts], col(sc))
-        if D["name"] == "viko":   # heel tab
+        if BK == "egg":   # heel tab
             pen.poly([(foot[0] - 4 + rot(q, tilt)[0], foot[1] + 4 + rot(q, tilt)[1]) for q in [(-4, -Hs), (4, -Hs), (4, -Hs - 7), (-4, -Hs - 7)]], col(shade(D["shoe"], 0.6)))
 
     def arm(shp, which, far):
         a1, a2 = p.get("arm" + which, (8 if which == "N" else -8, 10))
         el, wr = chain(shp, a1 + (bend if False else 0), a2, D["up"], D["fore"])
+        # faceless heads: a hand over the face reads as a monocle -> lower the arm until the hand clears the head
+        # (pose key "reach_head" keeps it, for shots where the hand must touch the head or hat)
+        rx, ry = D["head_w"] / 2 + D["hand_r"] + 3, D["head_h"] / 2 + D["hand_r"] + 3
+        inhead = lambda w: ((w[0] - head_c[0]) / rx) ** 2 + ((w[1] - head_c[1]) / ry) ** 2 < 1
+        inside = lambda w: abs(a1) < 140 and w[1] > head_c[1] - D["head_h"] * 0.2 and inhead(w)
+        n, kl = 0, 1.0
+        while not p.get("reach_head") and abs(a1) >= 140 and inhead(wr) and kl < 2.4:   # arms up: cartoon-stretch past the hat
+            kl += 0.1; el, wr = chain(shp, a1, a2, D["up"] * kl, D["fore"] * kl)
+        while not p.get("reach_head") and inside(wr) and n < 30:
+            if abs(a2) > 5: a2 -= 6 * math.copysign(1, a2)
+            else: a1 -= 6 * math.copysign(1, a1)
+            el, wr = chain(shp, a1, a2, D["up"] * kl, D["fore"] * kl); n += 1
         pen.line([shp, el, wr], D["limb_w"], col(INK))
         if held is not None and which == "N" and not far:
             spr, hh, hrot, anc = held
             k = hh / spr.shape[0]
             Mh = Mw @ E.M3(wr[0], wr[1], (hrot) * 1, k, k) @ E.M3(-spr.shape[1] * anc[0], -spr.shape[0] * anc[1])
             E.blit(f, spr, Mh)
+        if D.get("hook") == which:                    # Captain: separate cuff + steel hook, follows the forearm angle
+            fa = math.degrees(math.atan2(wr[1] - el[1], wr[0] - el[0]))
+            cuff = [(wr[0] + rot(q, fa)[0], wr[1] + rot(q, fa)[1]) for q in [(-4, -9), (8, -11), (8, 11), (-4, 9)]]
+            pen.poly(cuff, col(shade(D["belt"], 1.0)))
+            hk = [(8, 0), (20, 0), (30, -4), (36, -14), (32, -24), (24, -26), (20, -20)]
+            pen.line([(wr[0] + rot(q, fa)[0], wr[1] + rot(q, fa)[1]) for q in hk], D["limb_w"] * 1.25, col((190, 186, 180)))
+            pen.poly([(wr[0] + rot(q, fa)[0], wr[1] + rot(q, fa)[1]) for q in [(20, -22), (22, -18), (18, -17)]], None)
+            return (wr[0] + rot((30, -16), fa)[0], wr[1] + rot((30, -16), fa)[1])
         pen.circle(wr, D["hand_r"], col(D["hand"] if not far else shade(D["hand"], alpha_far + 0.08)))
         return wr
 
@@ -189,7 +269,7 @@ def biped(f, cam, D, X, Y, s=3.0, flip=1, view="q", pose=None, held=None, tint=N
     leg(hipF, "F", True)
     # pelvis (lower egg) and chest (upper egg, bends at the waist)
     bw, bh, by = D["body_w"] * vw, D["body_h"], D["body_y"]
-    if D["name"] == "viko":
+    if BK in ("egg", "round"):
         full = egg(0, by, bw, bh)
         low = [q for q in full if q[1] >= waist[1] - 10]
         up_ = [q for q in full if q[1] <= waist[1] + 2]
@@ -197,6 +277,16 @@ def biped(f, cam, D, X, Y, s=3.0, flip=1, view="q", pose=None, held=None, tint=N
         pen.poly(sorted_ring(low), col(D["body"]))
         chest = [chestT(q) for q in sorted_ring(up_)]
         pen.poly(chest, col(D["body"]), inkpts=[chestT(q) for q in arc_only(full, waist[1] + 2)])
+        def hwid(y):
+            yy = max(-1, min(1, (y - by) / (bh / 2))); return math.sqrt(max(0, 1 - yy * yy)) * bw / 2 * (1 - 0.16 * max(0, -yy))
+        def band(y0, y1, c):
+            ys = np.linspace(y0, y1, 8)
+            pts = [(-hwid(y) + 1.5, y) for y in ys] + [(hwid(y) - 1.5, y) for y in ys[::-1]]
+            pen.poly([chestT(q) if q[1] < waist[1] else q for q in pts], col(c), ink=False)
+            pen.poly([chestT(q) if q[1] < waist[1] else q for q in pts], None, ink=True, inkpts=[chestT(q) if q[1] < waist[1] else q for q in [(-hwid(y0), y0), (hwid(y0), y0)]])
+        if D.get("stripe"):
+            for j in range(3): yb_ = by - bh * 0.30 + j * bh * 0.24; band(yb_, yb_ + bh * 0.11, D["stripe"])
+        if D.get("belt") and BK == "round": band(waist[1] + 6, waist[1] + 18, D["belt"])
         if view in ("q", "s", "b"):   # flat side tone on the far side = reads as a turned body
             sidepts = [chestT(q) for q in egg(-bw * (0.28 if view == "q" else 0.18), by - 4, bw * 0.38, bh * 0.82) if q[0] < -bw * 0.1]
             if len(sidepts) > 3: pen.poly(sidepts, col(shade(D["body"], 0.86)), ink=False)
@@ -227,7 +317,9 @@ def biped(f, cam, D, X, Y, s=3.0, flip=1, view="q", pose=None, held=None, tint=N
         lag = p.get("hat_lag", (0, 0, 0)); off = p.get("hat_off", (0, 0, 0))
         top = (head_c[0] + rot((0, -D["head_h"] * 0.42), hr)[0] + off[0], head_c[1] + rot((0, -D["head_h"] * 0.42), hr)[1] + off[1])
         draw_hat(pen, D, view, top, hr + off[2], lag)
-    return dict(M=Mw, head=head_c, hand=None)
+    Ms = E.M3(X, Y + p.get("dy", 0) * s, p.get("rot", 0) * flip, s * flip / math.sqrt(sq), s * sq)
+    hs = Ms @ np.array([head_c[0], head_c[1], 1.0])
+    return dict(M=Mw, head=head_c, head_scene=(float(hs[0]), float(hs[1])), hand=None)
 
 def sorted_ring(pts):
     c = np.mean(np.array(pts), 0)
