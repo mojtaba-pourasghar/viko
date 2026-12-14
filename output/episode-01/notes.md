@@ -138,3 +138,6 @@
 - فقط ریلز `part-03.mp4` (قانون ۲۶)؛ نسخه‌ی یوتیوب نسخه‌ی ۱ حذف شد و پس از تأیید از همین نماها ساخته می‌شود.
 - `contact-sheet-part-03.jpg`: یک قاب از هر ۶۰ ردیف (پس از دو دور اصلاح کادر).
 - کم: ۱۶ خط تازه با مدل 3.8 ساخته شد نه 3.1 (سهمیه). رونویسی خط‌های V03، V12، V23 با مدل ضعیف‌تر چند کلمه را متفاوت شنید و برداشت بهتری در دسترس نبود.
+
+### Part 3 v2, YouTube (2026-12-14)
+- Built after the reel was approved: same 60 shots and same mix, `VIKO_FMT=yt` real horizontal framing (s12 `ox=40`). 1920x1080, 191.06 s, -14.3 LUFS, -4.9 dBFS peak, logo top-left (w230 at 36,30). Files: part-03-youtube.mp4, shots-part-03-youtube.csv, contact-sheet-part-03-youtube.jpg.

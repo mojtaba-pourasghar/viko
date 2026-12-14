@@ -1,0 +1,61 @@
+shot,start,dur,plan_size,plan_angle,move,size,frac,angle,lines
+1,0.0,1.5,CU,low,static,CU,1.52,low/profile,
+2,1.5,2.25,WS,high,crane down,WS,0.17,high/3/4F,V01
+3,3.75,2.25,MS,OTS,static,MS,0.8,eye/OTS,C01
+4,6.0,1.5,BLACK,-,-,BLACK,0,eye/-,
+5,7.5,3.0,WS,high,pan L>R,WS,0.06,high/front,
+6,10.5,2.9,MS,low,static,MS,0.8,low/3/4F,V02
+7,13.4,2.98,MS,3/4F,travel,MS,0.8,eye/3/4F,M01
+8,16.38,4.54,WS,profile,pan,WS,0.37,eye/profile,C02
+9,20.92,4.6,MS,OTS,static,MS,0.8,eye/OTS,V03
+10,25.52,2.25,WS,low,tilt up,WS,0.04,low/front,
+11,27.77,5.15,MS,3/4F,static,MS,0.8,eye/3/4F,Z01
+12,32.92,7.06,CU,3/4B,slow zoom,CU,1.55,eye/3/4B,V04
+13,39.98,4.82,MS,3/4F,static,MS,0.8,eye/3/4F,C03
+14,44.8,4.49,WS,profile,pan,WS,0.22,eye/profile,C04
+15,49.29,4.24,CU,3/4F,static,CU,1.61,eye/3/4F,V05
+16,53.53,5.28,MS,high,static,MS,0.8,high/3/4F,Z02
+17,58.81,3.61,WS,3/4F,static,WS,0.17,eye/3/4F,C05
+18,62.42,2.25,WS,high,shake,WS,0.17,high/3/4F,
+19,64.67,2.25,MS,3/4B,static,MS,0.8,eye/3/4B,
+20,66.92,2.56,CU,3/4F,static,CU,1.54,eye/3/4F,M03
+21,69.48,2.25,MS,OTS,static,MS,0.8,eye/OTS,
+22,71.73,2.51,CU,3/4B,static,CU,1.61,eye/3/4B,C07
+23,74.24,2.62,WS,3/4F,travel,WS,0.18,eye/3/4F,V06
+24,76.85,3.0,WS,low,tilt up,WS,0.06,low/3/4F,Z03
+25,79.85,2.43,CU,profile,static,CU,1.61,eye/profile,V08
+26,82.28,3.0,WS,high,shake,WS,0.07,high/profile,V07
+27,85.28,2.25,WS,low,static,WS,0.11,low/3/4F,
+28,87.53,3.0,WS,high,pan to island,WS,0.1,high/3/4F,V09
+29,90.53,4.25,MS,3/4F,static,MS,0.8,eye/3/4F,S01
+30,94.78,5.06,MS,3/4B,static,MS,0.8,eye/3/4B,V10
+31,99.84,2.76,CU,3/4F,static,CU,1.52,eye/3/4F,Z05
+32,102.59,2.67,MS,3/4F,static,MS,0.79,eye/3/4F,S02
+33,105.26,3.42,MS,low,static,MS,0.8,low/3/4F,Z06
+34,108.67,3.07,WS,3/4B,dolly in,WS,0.11,eye/3/4B,V11
+35,111.74,3.0,WS,profile,static,WS,0.08,eye/profile,
+36,114.74,3.16,MS,3/4F,static,MS,0.8,eye/3/4F,V12
+37,117.9,4.52,CU,3/4B,static,CU,1.54,eye/3/4B,V13
+38,122.42,3.17,WS,3/4F,static,WS,0.19,eye/3/4F,Z07
+39,125.59,2.25,MS,profile,static,MS,0.8,eye/profile,V14
+40,127.84,2.59,CU,3/4F,static,CU,1.61,eye/3/4F,Z08
+41,130.44,2.25,WS,high,static,WS,0.1,high/3/4F,
+42,132.69,3.53,ECU,3/4F,static,ECU,3.7,eye/3/4F,Z09
+43,136.21,2.98,MS,3/4B,static,MS,0.8,eye/3/4B,V15
+44,139.19,3.37,WS,low,travel,WS,0.14,low/3/4F,V16
+45,142.56,3.65,MS,high,static,MS,0.8,high/3/4F,Z10
+46,146.22,2.25,MS,3/4F,pan,MS,0.8,eye/3/4F,V17
+47,148.47,2.64,WS,profile,static,WS,0.22,eye/profile,K01
+48,151.11,4.13,CU,3/4F,static,CU,1.61,eye/3/4F,K02
+49,155.24,2.25,WS,high,shake,WS,0.13,high/3/4F,
+50,157.49,2.25,MS,low,static,MS,0.8,low/3/4F,Z11
+51,159.74,2.34,WS,3/4F,static,WS,0.2,eye/3/4F,V19
+52,162.08,3.76,WS,low,tilt down,WS,0.08,low/3/4F,V20
+53,165.85,2.25,MS,3/4F,static,MS,0.8,eye/3/4F,
+54,168.1,2.81,CU,3/4B,static,CU,1.54,eye/3/4B,V21
+55,170.91,2.25,WS,high,static,WS,0.1,high/3/4F,Z12
+56,173.16,2.25,MS,profile,static,MS,0.8,eye/profile,
+57,175.41,4.14,CU,3/4F,static,CU,1.57,eye/3/4F,V22
+58,179.55,5.54,MS,3/4F,static,MS,0.8,eye/3/4F,V23
+59,185.09,2.96,CU,3/4F,static,CU,1.7,eye/3/4F,V24
+60,188.06,3.0,WS,high,crane up,WS,0.06,high/3/4B,

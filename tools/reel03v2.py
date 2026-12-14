@@ -574,7 +574,7 @@ def s12(t, d):   # CU 3/4 back, slow zoom: Viko's head, he looks at the island; 
     x = 1700; a = A(t, "V04")
     po = P(stand(VIKO), talk(G(t), a * 0.8, idle(t, 0.5)))
     y = HZ["bg-calm-sea"] + 300                       # at the rail: his head is on the horizon line, the island right of it
-    f, cam = FC("bg-calm-sea", "CU", V, x, y, 1.0, view="b", pose=po, k=1.08 - 0.08 * ease(clamp(t / d)), ox=150, oy=-60)
+    f, cam = FC("bg-calm-sea", "CU", V, x, y, 1.0, view="b", pose=po, k=1.08 - 0.08 * ease(clamp(t / d)), ox=40 if YT else 150, oy=-60)
     isle(f, cam, "bg-calm-sea", k=0.3, t=t, fx=0.72 if not YT else 0.75)
     hull(f, cam, X(2600), y + 60)
     V(f, cam, x, y, 1.0, view="b", flip=1, pose=po)
