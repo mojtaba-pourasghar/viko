@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="fa"><head><meta charset="utf-8"><title>Micro Studio Reel 5 – POPo</title>
+<style>
+@font-face{font-family:V;src:url(vazir.woff2) format('woff2');font-weight:100 900}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#202238}
+*{box-sizing:border-box}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:V,'Noto Color Emoji';background:#202238}
+#bg{position:absolute;inset:0;background:
+ linear-gradient(rgba(237,232,255,.045) 2px,transparent 2px) 0 0/60px 60px,
+ linear-gradient(90deg,rgba(237,232,255,.045) 2px,transparent 2px) 0 0/60px 60px,#202238}
+#glow{position:absolute;left:-300px;top:200px;width:1680px;height:1500px;background:radial-gradient(closest-side,rgba(118,84,232,.55),rgba(73,49,168,.25) 55%,transparent);opacity:.9}
+.shape{position:absolute;left:0;top:0;opacity:.0}
+#boardw{position:absolute;left:70px;top:430px;width:940px;height:920px;transform-origin:50% 50%}
+#board{position:absolute;inset:0;border-radius:56px;overflow:hidden;background:
+ linear-gradient(rgba(118,84,232,.07) 2px,transparent 2px) 0 0/46px 46px,
+ linear-gradient(90deg,rgba(118,84,232,.07) 2px,transparent 2px) 0 0/46px 46px,
+ radial-gradient(ellipse at 50% 40%,#FFFFFF,#EDE8FF 80%)}
+#frame{position:absolute;left:-10px;top:-10px;overflow:visible}
+#tab{position:absolute;left:28px;top:-58px;direction:ltr;font-size:26px;font-weight:700;color:#EDE8FF;display:flex;gap:12px;align-items:center;opacity:0}
+#tab i{display:inline-block;width:14px;height:14px;border-radius:50%;background:#27C6D5}
+#cam{position:absolute;left:0;top:0;width:940px;height:920px;transform-origin:470px 460px}
+.pimg{position:absolute;left:0;top:0;width:1600px;height:2080px;transform-origin:0 0}
+
+#grid{position:absolute;inset:0;display:none}
+#grid img{position:absolute;width:1600px;height:2080px;transform-origin:0 0}
+#ann{position:absolute;left:0;top:0;width:940px;height:920px;overflow:visible;pointer-events:none}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;direction:rtl;font-weight:900;font-size:32px;color:#fff;background:#7654E8;padding:6px 24px 12px;border-radius:999px;box-shadow:0 8px 20px rgba(73,49,168,.35);transform-origin:50% 50%;display:none}
+.lab.t{background:#27C6D5;color:#202238;box-shadow:0 8px 20px rgba(39,198,213,.35)}
+.lab.big{font-size:38px;padding:8px 30px 14px}
+#toggle{position:absolute;left:800px;top:28px;display:none;direction:rtl;background:#fff;border:3px solid #EDE8FF;border-radius:999px;padding:6px;gap:6px;box-shadow:0 8px 24px rgba(32,34,56,.15)}
+#toggle span{font-size:28px;font-weight:800;color:#4931A8;padding:4px 22px 9px;border-radius:999px}
+#toggle span.on{background:#7654E8;color:#fff}
+#dots{position:absolute;left:470px;top:40px;display:none;gap:12px;direction:rtl}
+#dots i{display:block;width:16px;height:16px;border-radius:50%;background:#d8d0fb}
+#dots i.on{background:#7654E8;width:40px;border-radius:9px}
+#dots i.done{background:#27C6D5}
+#head{position:absolute;left:0;top:0;width:1080px;height:0}
+.h{position:absolute;left:540px;top:300px;display:none;align-items:center;gap:24px;direction:rtl;white-space:nowrap;transform-origin:50% 50%}
+.h .tx{font-size:64px;font-weight:900;color:#fff;text-shadow:0 6px 22px rgba(0,0,0,.35)}
+.h .num{width:108px;height:108px;border-radius:30px;background:#7654E8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:58px;font-weight:900;border:5px solid #EDE8FF;box-shadow:0 10px 0 #4931A8;direction:ltr}
+.h .tx em{font-style:normal;color:#27C6D5}
+.h .tx u{text-decoration:none;color:#fff;background:linear-gradient(transparent 62%,#7654E8 62%,#7654E8 92%,transparent 92%)}
+#hk .tx{font-size:84px}
+#ser .tx{font-size:44px;font-weight:800;color:#EDE8FF}
+#ser .pill{font-size:30px;font-weight:900;color:#202238;background:#27C6D5;padding:4px 20px 10px;border-radius:999px}
+#subw{position:absolute;left:0;top:1385px;width:1080px;display:flex;justify-content:center}
+#sub{max-width:990px;text-align:center;direction:rtl;font-size:44px;font-weight:800;line-height:1.55;color:#202238;background:#F7F7FB;padding:12px 34px 20px;border-radius:30px;box-shadow:0 14px 40px rgba(0,0,0,.35);border-bottom:6px solid #7654E8;display:none;transform-origin:50% 50%}
+#sub b{color:#7654E8;font-weight:900}
+.word{position:absolute;left:0;top:0;display:none;direction:rtl;white-space:nowrap;font-size:64px;font-weight:900;color:#fff;background:#7654E8;padding:8px 36px 18px;border-radius:30px;border:5px solid #EDE8FF;box-shadow:0 12px 30px rgba(32,34,56,.45);transform-origin:50% 50%}
+.plus{position:absolute;left:0;top:0;display:none;font-size:70px;font-weight:900;color:#27C6D5;transform-origin:50% 50%}
+#fbox{position:absolute;left:90px;top:985px;width:900px;height:140px;border-radius:40px;border:6px solid #7654E8;background:rgba(73,49,168,.55);display:none;box-shadow:0 0 0 10px rgba(118,84,232,.18)}
+#logo{position:absolute;left:540px;top:1150px;width:360px;display:none;transform-origin:50% 50%}
+#stripes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#stripes div{position:absolute;left:-600px;top:-400px;width:700px;height:3000px;transform-origin:0 0;display:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.spk{position:absolute;left:0;top:0;width:60px;height:60px;display:none}
+
+.qm{position:absolute;left:0;top:0;display:none;font-size:170px;font-weight:900;color:#7654E8;-webkit-text-stroke:6px #fff;paint-order:stroke;text-shadow:0 10px 24px rgba(32,34,56,.35);transform-origin:50% 60%}
+#endp{position:absolute;left:0;top:0;width:0;height:0}
+.ep{position:absolute;left:0;top:0;display:none;transform-origin:50% 50%}
+.btn{direction:rtl;white-space:nowrap;font-weight:900;font-size:50px;padding:14px 46px 24px;border-radius:999px;color:#fff;background:#7654E8;border:5px solid #EDE8FF;box-shadow:0 12px 0 #4931A8,0 18px 40px rgba(0,0,0,.35)}
+.btn.c{background:#27C6D5;color:#202238;box-shadow:0 12px 0 #138f9b,0 18px 40px rgba(0,0,0,.35)}
+.btn.w{background:#fff;color:#7654E8;box-shadow:0 12px 0 #c9bdf7,0 18px 40px rgba(0,0,0,.35)}
+.cap{direction:rtl;white-space:nowrap;font-weight:900;font-size:36px;color:#202238;background:#F7F7FB;padding:6px 26px 12px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.bub{direction:rtl;white-space:nowrap;font-weight:800;font-size:40px;color:#202238;background:#fff;padding:14px 34px 22px;border-radius:34px 34px 34px 8px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.tap{position:absolute;left:0;top:0;width:90px;height:90px;border-radius:50%;border:8px solid #fff;display:none;box-shadow:0 0 0 6px rgba(118,84,232,.6)}
+.conf{position:absolute;left:0;top:0;width:18px;height:28px;border-radius:5px;display:none}
+body.yt,body.yt #stage{width:1920px;height:1080px}
+body.yt #boardw{left:60px;top:118px}
+body.yt #tab{display:none}
+body.yt #endp{transform-origin:1460px 500px;transform:scale(.88)}
+body.yt #glow{left:-200px;top:-300px;width:2000px;height:1700px}
+body.yt .h{left:1460px;top:190px}
+body.yt .h .tx{font-size:56px}
+body.yt #hk .tx{font-size:80px}
+body.yt #ser .tx{font-size:42px}
+body.yt #subw{left:1040px;top:815px;width:840px}
+body.yt #sub{max-width:820px;font-size:40px}
+body.yt #fbox{left:1040px;top:490px;width:840px}
+body.yt #stripes div{height:3600px}
+</style></head><body>
+<div id="stage">
+ <div id="bg"></div><div id="glow"></div>
+ <svg class="shape" id="sh0" width="140" height="140" viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="#7654E8" stroke-width="10"/></svg>
+ <svg class="shape" id="sh1" width="120" height="120" viewBox="0 0 120 120"><path d="M60 12v96M12 60h96" stroke="#27C6D5" stroke-width="16" stroke-linecap="round"/></svg>
+ <svg class="shape" id="sh2" width="130" height="130" viewBox="0 0 130 130"><rect x="14" y="14" width="102" height="102" rx="26" fill="none" stroke="#AD8AFF" stroke-width="10"/></svg>
+ <svg class="shape" id="sh3" width="130" height="120" viewBox="0 0 130 120"><path d="M65 12L118 108H12Z" fill="none" stroke="#7654E8" stroke-width="10" stroke-linejoin="round"/></svg>
+ <svg class="shape" id="sh4" width="90" height="90" viewBox="0 0 90 90"><circle cx="45" cy="45" r="30" fill="#27C6D5" opacity=".7"/></svg>
+ <svg class="shape" id="sh5" width="110" height="110" viewBox="0 0 110 110"><path d="M55 8l12 35 35 12-35 12-12 35-12-35L8 55l35-12z" fill="none" stroke="#EDE8FF" stroke-width="8" stroke-linejoin="round"/></svg>
+
+ <div id="boardw">
+  <div id="tab"><i></i><span>POPo · character_sheet</span></div>
+  <div id="board">
+   <div id="cam">
+     <img class="pimg" id="pc"><img class="pimg" id="ps">
+   </div>
+   <div id="grid"></div>
+   <svg id="ann" viewBox="0 0 940 920"></svg>
+   <div id="toggle"><span id="tgC">رنگی</span><span id="tgS">سیلوئت</span></div>
+   <div id="dots"></div>
+  </div>
+  <svg id="frame" width="960" height="940" viewBox="0 0 960 940"><rect id="frect" x="10" y="10" width="940" height="920" rx="56" fill="none" stroke="#7654E8" stroke-width="10"/>
+   <g stroke="#27C6D5" stroke-width="6" stroke-linecap="round" fill="none" id="crops"><path d="M-14 70V-14H70"/><path d="M890 -14H974V70"/><path d="M-14 870V954H70"/><path d="M974 870V954H890"/></g></svg>
+ </div>
+
+ <div id="head">
+  <div class="h" id="hk"><div class="tx">فقط <u>قشنگ‌بودن</u> کافیه؟</div></div>
+  <div class="h" id="h0"><div class="tx">طراحی شخصیت <em>=</em> بیشتر از ظاهر</div></div>
+  <div class="h" id="h1"><div class="num">01</div><div class="tx">فرم قابل تشخیص</div></div>
+  <div class="h" id="h2"><div class="num">02</div><div class="tx">امضای بصری شخصیت</div></div>
+  <div class="h" id="h3"><div class="num">03</div><div class="tx">شخصیت باید زنده باشد</div></div>
+  <div class="h" id="ser"><span class="pill">پشت صحنه</span><div class="tx">طراحی شخصیت پوپو</div></div>
+  <div class="h" id="q0"><div class="tx" style="font-size:104px">پوپو <u>کیه؟!</u></div></div>
+  <div class="h" id="g1"><div class="num">🎁</div><div class="tx">مسابقه‌ی حدس بزن</div></div>
+  <div class="h" id="g2"><div class="num">📣</div><div class="tx">اعلام برنده در استوری</div></div>
+  <div class="h" id="g3"><div class="num">🎬</div><div class="tx">جایزه‌ات <em>=</em> انیمیشن بعدی</div></div>
+  <div class="h" id="g4"><div class="num">⭐</div><div class="tx">معرفی پیج تو در ریلز</div></div>
+  <div class="h" id="g5"><div class="tx">فالو کن و <u>حدست</u> رو کامنت کن</div></div>
+ </div>
+
+ <div id="fbox"></div>
+ <div class="word" id="w0">فرم</div><div class="word" id="w1">هویت</div><div class="word" id="w2">احساس</div>
+ <div class="plus" id="p0">+</div><div class="plus" id="p1">+</div>
+ <img id="logo" src="logo-horizontal-dark.png">
+
+ <div id="endp">
+  <div class="ep btn w" id="eFol">+ فالو</div>
+  <div class="ep bub" id="eCom">پوپو یعنی ...؟</div>
+  <div class="ep" id="eGift"><svg width="200" height="200" viewBox="0 0 200 200"><rect x="28" y="88" width="144" height="100" rx="14" fill="#7654E8" stroke="#EDE8FF" stroke-width="6"/><rect x="88" y="88" width="24" height="100" fill="#FFB644"/><g id="lid"><rect x="18" y="58" width="164" height="38" rx="12" fill="#AD8AFF" stroke="#EDE8FF" stroke-width="6"/><rect x="88" y="58" width="24" height="38" fill="#FFB644"/><path d="M100 58C80 20 50 30 66 52M100 58C120 20 150 30 134 52" fill="none" stroke="#FFB644" stroke-width="10" stroke-linecap="round"/></g></svg></div>
+  <div class="ep cap" id="cFol">۱ فالو</div><div class="ep cap" id="cCom">۲ کامنت</div><div class="ep cap" id="cGift">۳ قرعه‌کشی</div>
+  <div class="ep" id="eStory"><svg width="250" height="250" viewBox="0 0 250 250"><defs><linearGradient id="sg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFB644"/><stop offset=".5" stop-color="#7654E8"/><stop offset="1" stop-color="#27C6D5"/></linearGradient></defs><circle id="sring" cx="125" cy="125" r="112" fill="none" stroke="url(#sg)" stroke-width="14" stroke-linecap="round"/><circle cx="125" cy="125" r="94" fill="#F7F7FB"/><text x="125" y="160" text-anchor="middle" font-size="100">🏆</text></svg></div>
+  <div class="ep cap" id="cStory">برنده در استوری</div>
+  <div class="ep" id="eDM"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#27C6D5" stroke="#EDE8FF" stroke-width="6"/><path d="M48 100L152 56L122 150L98 112Z" fill="#fff"/><path d="M98 112L152 56" stroke="#27C6D5" stroke-width="6"/></svg></div>
+  <div class="ep cap" id="cDM">گفتگو در دایرکت</div>
+  <div class="ep" id="ePlane"><svg width="90" height="90" viewBox="0 0 200 200"><path d="M20 100L180 30L135 175L98 118Z" fill="#fff" stroke="#7654E8" stroke-width="8" stroke-linejoin="round"/></svg></div>
+  <div class="ep" id="eFam"><svg width="440" height="330" viewBox="0 0 440 330">
+   <g id="cardA"><rect x="10" y="10" width="220" height="310" rx="30" fill="#F7F7FB" stroke="#7654E8" stroke-width="8"/><circle cx="120" cy="100" r="46" fill="#FFB644"/><path d="M50 300C50 200 80 160 120 160S190 200 190 300Z" fill="#7654E8"/><circle cx="104" cy="96" r="6" fill="#202238"/><circle cx="136" cy="96" r="6" fill="#202238"/><path d="M104 118Q120 132 136 118" stroke="#202238" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+   <g id="cardB"><rect x="250" y="90" width="180" height="230" rx="28" fill="#F7F7FB" stroke="#27C6D5" stroke-width="8"/><circle cx="340" cy="170" r="36" fill="#FFB644"/><path d="M290 305C290 240 310 216 340 216S390 240 390 305Z" fill="#27C6D5"/><circle cx="328" cy="167" r="5" fill="#202238"/><circle cx="352" cy="167" r="5" fill="#202238"/><path d="M328 184Q340 195 352 184" stroke="#202238" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg></div>
+  <div class="ep cap" id="cFam">شما + فرزندتان</div>
+  <div class="ep" id="eFilm"><svg width="230" height="200" viewBox="0 0 230 200"><rect x="10" y="66" width="210" height="124" rx="16" fill="#202238" stroke="#EDE8FF" stroke-width="6"/><g id="clap"><rect x="10" y="20" width="210" height="44" rx="10" fill="#EDE8FF"/><path d="M40 20l-22 44M90 20l-22 44M140 20l-22 44M190 20l-22 44" stroke="#202238" stroke-width="16"/></g><path d="M95 98l50 30-50 30z" fill="#FFB644"/></svg></div>
+  <div class="ep cap" id="cFilm">انیمیشن بعدی</div>
+  <div class="ep" id="eBook"><svg width="240" height="180" viewBox="0 0 240 180"><path d="M120 30C90 12 40 12 14 24V164C40 152 90 152 120 170Z" fill="#F7F7FB" stroke="#7654E8" stroke-width="8" stroke-linejoin="round"/><path id="pgR" d="M120 30C150 12 200 12 226 24V164C200 152 150 152 120 170Z" fill="#F7F7FB" stroke="#7654E8" stroke-width="8" stroke-linejoin="round"/><path d="M40 60h56M40 84h56M40 108h40M146 60h56M146 84h56M146 108h40" stroke="#AD8AFF" stroke-width="8" stroke-linecap="round"/></svg></div>
+  <div class="ep cap" id="cBook">داستان شما</div>
+  <div class="ep" id="eArrow"><svg width="120" height="60" viewBox="0 0 120 60"><path d="M110 30H20M40 10L16 30L40 50" fill="none" stroke="#FFB644" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <div class="ep" id="ePhone"><svg width="230" height="400" viewBox="0 0 230 400"><rect x="8" y="8" width="214" height="384" rx="36" fill="#202238" stroke="#EDE8FF" stroke-width="8"/><rect x="24" y="40" width="182" height="320" rx="18" fill="#7654E8"/><circle cx="115" cy="170" r="44" fill="none" stroke="#fff" stroke-width="8"/><path d="M103 148l34 22-34 22z" fill="#fff"/><rect x="40" y="300" width="150" height="34" rx="17" fill="#fff"/><circle cx="60" cy="317" r="11" fill="#FFB644"/></svg></div>
+  <div class="ep cap" id="cPhone">@پیج_شما</div>
+  <div class="ep btn" id="bFol">+ فالو</div>
+  <div class="ep btn c" id="bCom">💬 حدست رو کامنت کن</div>
+  <div class="tap" id="tap"></div>
+ </div>
+ <div id="confw" style="position:absolute;left:0;top:0"></div>
+ <div id="subw"><div id="sub"></div></div>
+ <div id="stripes"><div id="st0" style="background:#7654E8"></div><div id="st1" style="background:#4931A8"></div><div id="st2" style="background:#27C6D5"></div></div>
+ <div id="flash"></div>
+</div>
+<script>
+const YT=location.search.includes('yt');if(YT)document.body.classList.add('yt');
+const SW=YT?1920:1080,SHH=YT?1080:1920;
+const TOTAL=67.0;
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const eio=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+const eout=u=>1-Math.pow(1-u,3);
+const back=u=>{const c=1.9;return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2)};
+const elastic=u=>u<=0?0:u>=1?1:Math.pow(2,-10*u)*Math.sin((u*10-.75)*2*Math.PI/3)+1;
+const P=(t,a,d)=>clamp((t-a)/d);
+function track(keys,t){ // keys [[t,v...]] eased between consecutive
+  if(t<=keys[0][0])return keys[0].slice(1);
+  for(let i=0;i<keys.length-1;i++){const A=keys[i],B=keys[i+1];
+    if(t<=B[0]){const u=B[0]-A[0]<1e-6?1:eio((t-A[0])/(B[0]-A[0]));return A.slice(1).map((v,j)=>lerp(v,B[j+1],u));}}
+  return keys[keys.length-1].slice(1);
+}
+function show(el,on){el.style.display=on?(el.dataset.d||''):'none'}
+// ---------- POPo frames
+const NF={idle:80,idle_sil:80,curious:80,thinking:80,surprised:80,sleepy:80,pointing:80,welcome:160,happy:160};
+const src=(pose,lt)=>`img/popo/${pose}/${String(Math.floor(Math.max(0,lt)*25)%NF[pose]).padStart(3,'0')}.webp`;
+const pending=[];
+function setImg(img,s){if(img.dataset.s!==s){img.dataset.s=s;img.src=s;pending.push(img.decode().catch(()=>{}));}}
+// ---------- camera views (POPo px)
+const V={full:[822,1050,.42],face:[800,760,.98],faceIn:[800,740,1.1],eyes:[795,720,1.12],bow:[1120,340,1.55],bowIn:[1120,330,1.7]};
+// ---------- subtitles
+const SUB=[
+[0.10,3.05,'یه اشتباه رایج توی طراحی شخصیت چیه؟'],
+[3.15,7.12,'یه شخصیت خوب، فقط با رنگ و ظاهر جذاب ساخته نمی‌شه؛'],
+[7.12,10.25,'باید <b>شناسنامه دیداری</b> خودش رو داشته باشه.'],
+[10.45,12.44,'اول، <b>فرم</b> شخصیت؛'],
+[12.44,15.5,'باید حتی از روی سیلوئت هم قابل شناسایی باشه.'],
+[16.05,18.9,'دوم، یه <b>نشونه متمایز</b>؛'],
+[18.9,22.95,'جزئیاتی که توی ذهن می‌مونه و شخصیت رو از بقیه جدا می‌کنه.'],
+[23.15,25.9,'سوم، <b>حرکت و احساس</b>؛'],
+[25.9,28.1,'شخصیت باید حس داشته باشه،'],
+[28.1,30.45,'نه اینکه فقط یه تصویر ثابت باشه.'],
+[30.75,33.2,'پس طراحی یه شخصیت ماندگار،'],
+[33.2,36.7,'یعنی ترکیب <b>فرم، هویت و احساس</b>.'],
+[37.10,39.10,'وایسین، وایسین! <b>پوپو کیه؟!</b>'],
+[39.40,42.45,'اول <b>فالو</b> کنید؛ هر کی توی کامنت‌ها درست بگه،'],
+[42.45,44.45,'بین همه <b>قرعه‌کشی</b> می‌کنیم.'],
+[44.65,46.05,'توی <b>استوری</b> اعلام می‌شه،'],
+[46.05,48.15,'و توی <b>دایرکت</b> باهاش صحبت می‌کنیم.'],
+[48.30,50.55,'کاراکتر <b>خودشون و فرزندشون</b>،'],
+[50.55,53.25,'توی داستان <b>انیمیشنی بعدی</b> استفاده می‌شه.'],
+[53.45,55.25,'حتی اگه داستانی داشته باشن،'],
+[55.25,58.45,'انیمیشن بعدی بر اساس <b>داستان اون فرد</b> ساخته می‌شه،'],
+[58.65,61.30,'و <b>پیجتون</b> هم توی ریلز آورده می‌شه!'],
+[61.55,66.2,'لطفاً <b>فالو</b> کنید و <b>حدستون</b> رو کامنت کنین!']];
+// ---------- annotation helpers
+const svgNS='http://www.w3.org/2000/svg';const ann=$('ann');
+function el(tag,attrs){const e=document.createElementNS(svgNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);ann.appendChild(e);return e}
+const circ=[];for(let i=0;i<4;i++)circ.push(el('circle',{fill:'none',stroke:'#7654E8','stroke-width':7,'stroke-linecap':'round'}));
+const lines=[];for(let i=0;i<4;i++)lines.push(el('path',{fill:'none',stroke:'#7654E8','stroke-width':4}));
+const dotsA=[];for(let i=0;i<4;i++)dotsA.push(el('circle',{r:10,fill:'#fff',stroke:'#7654E8','stroke-width':5}));
+const labs=[];for(let i=0;i<6;i++){const d=document.createElement('div');d.className='lab';$('board').appendChild(d);labs.push(d)}
+const spks=[];for(let i=0;i<4;i++){const d=document.createElementNS(svgNS,'svg');d.setAttribute('viewBox','0 0 60 60');d.classList.add('spk');d.innerHTML='<path d="M30 2l6 22 22 6-22 6-6 22-6-22L2 30l22-6z" fill="#27C6D5"/>';$('board').appendChild(d);spks.push(d)}
+for(let i=0;i<8;i++){const d=document.createElement('i');$('dots').appendChild(d)}
+const qms=[];for(let i=0;i<3;i++){const d=document.createElement('div');d.className='qm';d.textContent='؟';$('board').appendChild(d);qms.push(d)}
+const hearts=[];for(let i=0;i<5;i++){const d=document.createElement('div');d.className='ep';d.textContent='💜';d.style.fontSize='54px';$('endp').appendChild(d);hearts.push(d)}
+const confs=[];const CC=['#7654E8','#27C6D5','#FFB644','#AD8AFF','#fff'];for(let i=0;i<46;i++){const d=document.createElement('div');d.className='conf';d.style.background=CC[i%5];$('confw').appendChild(d);confs.push(d)}
+const gimgs=[];for(let i=0;i<8;i++){const im=document.createElement('img');$('grid').appendChild(im);gimgs.push(im)}
+$('toggle').dataset.d='flex';['w0','w1','w2','p0','p1','fbox','logo','grid','cam'].forEach(i=>$(i).dataset.d='block');$('dots').dataset.d='flex';
+document.querySelectorAll('.h').forEach(e=>e.dataset.d='flex');
+let cam=[0,0,1];
+const B=(px,py)=>[470+(px-cam[0])*cam[2]*camK,460+(py-cam[1])*cam[2]*camK];
+let camK=1;
+function hideAnn(){circ.concat(lines,dotsA).forEach(e=>e.style.display='none');labs.forEach(l=>l.style.display='none');spks.forEach(s=>s.style.display='none')}
+function circle(i,px,py,r,u,dash){const c=circ[i];const [x,y]=B(px,py);const R=r*cam[2]*camK;c.style.display='';c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',R);
+ const L=2*Math.PI*R; if(dash){c.setAttribute('stroke-dasharray',`${L/28*.62} ${L/28*.38}`);c.setAttribute('stroke-dashoffset',-dash);c.style.opacity=clamp(u*2);c.setAttribute('transform',`rotate(${-90} ${x} ${y})`);c.setAttribute('stroke-width',9)}
+ else{c.setAttribute('stroke-dasharray',`${L*eout(u)} ${L}`);c.setAttribute('stroke-dashoffset',0);c.style.opacity=1;c.setAttribute('transform',`rotate(-90 ${x} ${y})`);c.setAttribute('stroke-width',7)}}
+function lab(i,text,x,y,u,cls=''){const l=labs[i];if(u<=0){l.style.display='none';return}l.style.display='block';l.className='lab '+cls;if(l.innerHTML!==text)l.innerHTML=text;
+ const s=back(clamp(u));l.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${Math.max(0,s)})`;l.style.opacity=clamp(u*3)}
+function callout(i,px,py,lx,ly,text,u){ // anchor in POPo px, label in board px
+ const [x,y]=B(px,py);const d=dotsA[i],p=lines[i];if(u<=0){d.style.display=p.style.display='none';return}
+ d.style.display=p.style.display='';d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('r',10*back(clamp(u*3)));
+ const mx=lx, my=y; const path=`M${x} ${y}L${lx} ${ly}`;p.setAttribute('d',path);const L=Math.hypot(lx-x,ly-y);p.setAttribute('stroke-dasharray',`${L*eout(clamp(u*2))} ${L+10}`);
+ lab(i,text,lx,ly,(u-.35)*1.6)}
+// ---------- head titles
+const HEAD=[['hk',1.9,3.2],['h0',3.3,10.25],['h1',10.4,16.0],['h2',16.1,23.0],['h3',23.1,30.6],['ser',30.75,36.75],['q0',37.0,39.15],['g1',39.3,44.5],['g2',44.6,48.15],['g3',48.25,58.45],['g4',58.55,61.35],['g5',61.45,99]];
+function heads(t){for(const [id,a,b] of HEAD){const e=$(id);const on=t>=a&&t<b+.25;show(e,on);if(!on)continue;
+ const i=back(P(t,a,.45)),o=P(t,b,.25);const y=300+(YT?0:20)+(1-clamp(i))*40-o*60;e.style.opacity=clamp(P(t,a,.18))*(1-o);
+ e.style.transform=`translate(-50%,-50%) translateY(${y-300}px) scale(${.6+.4*Math.max(0,i)})`}}
+function subs(t){const s=$('sub');let cur=null;for(const x of SUB)if(t>=x[0]&&t<x[1])cur=x;
+ if(!cur){s.style.display='none';return}s.style.display='block';if(s.innerHTML!==cur[2])s.innerHTML=cur[2];
+ const u=P(t,cur[0],.18);s.style.opacity=clamp(u*1.5);s.style.transform=`scale(${.94+.06*eout(u)}) translateY(${(1-eout(u))*12}px)`}
+// ---------- stripes transitions
+function stripes(t){const T=[10.3,23.0,30.6];let any=false;
+ for(let k=0;k<3;k++){const e=$('st'+k);e.style.display='none'}
+ for(const tc of T){const u=(t-(tc-.3))/.6;if(u<0||u>1)continue;any=true;
+  for(let k=0;k<3;k++){const e=$('st'+k);e.style.display='block';const uu=clamp((u-k*.07)/.8);const x=lerp(-900,SW+1000,eio(uu));e.style.transform=`translate(${x}px,0) rotate(18deg)`}}}
+// ---------- bg shapes
+const SH=[[120,520,1.0,0],[930,470,1.3,1],[150,1290,.8,2],[940,1320,1.1,3],[880,240,.7,4],[170,230,.9,5]];
+function shapes(t){SH.forEach(([x,y,s,i])=>{const e=$('sh'+i);const a=t*.6+i*1.7;const dx=Math.sin(a)*18,dy=Math.cos(a*.8)*22;
+ const enter=eout(P(t,.05+i*.06,.5));const fromX=(x<540?-260:260)*(1-enter);
+ e.style.opacity=.55*enter;const X0=YT?x*SW/1080:x,Y0=YT?y*SHH/1920:y;e.style.transform=`translate(${X0+dx+fromX-60}px,${Y0+dy-60}px) rotate(${t*20*(i%2?1:-1)}deg) scale(${s})`})}
+// ---------- main
+function render(t){
+ pending.length=0;hideAnn();
+ shapes(t);heads(t);subs(t);stripes(t);
+ $('glow').style.transform=`translate(${Math.sin(t*.5)*40}px,${Math.cos(t*.4)*30}px) scale(${1+.04*Math.sin(t*1.3)})`;
+ // flash
+ let fl=0;for(const tc of [1.65,14.6,30.6,36.95,39.3,61.45]){const d=t-tc;if(d>=0&&d<.35)fl=Math.max(fl,(1-d/.35)*(tc==30.6||tc==36.95?.85:.5))}$('flash').style.opacity=fl;
+ // board frame + tab
+ const fr=$('frect');const FL=2*(940+920);fr.setAttribute('stroke-dasharray',`${FL*eout(P(t,0,.45))} ${FL}`);
+ $('board').style.opacity=clamp(P(t,.08,.3));$('crops').style.opacity=clamp(P(t,.35,.3));$('tab').style.opacity=clamp(P(t,.4,.3))*(t<36.1?1:(t<36.95?1-P(t,36.1,.3):(t<39.3?P(t,37.1,.3):0)));
+ // ---- end layout: board shrink
+ let sh=eio(P(t,36.1,.65));if(t>=36.95)sh=1-eio(P(t,36.95,.35));
+ let bs=lerp(1,.6,sh),by=lerp(0,-200,sh);
+ if(t>=39.3){const g=eio(P(t,39.3,.55));bs=lerp(1,.52,g);by=lerp(0,-270,g)}
+ if(YT){bs=1;by=0}
+ const shk=(t>=36.95&&t<37.6)?Math.exp(-(t-36.95)*6):0;
+ $('stage').style.transform=shk>0?`translate(${Math.sin(t*90)*22*shk}px,${Math.cos(t*77)*16*shk}px)`:'';
+ // punches
+ let pn=0;for(const tc of [1.65,3.15,5.0,6.9,8.6,10.45,12.44,14.6,16.5,20.0,23.0,23.85,24.7,25.55,26.4,27.25,28.1,28.95,30.6,34.3,34.85,35.55,36.95,39.4,40.6,42.7,44.7,46.2,48.35,50.6,53.5,55.3,58.7,61.5,62.6,63.7]){const d=t-tc;if(d>=0&&d<.6)pn+=.05*Math.exp(-d*9)*Math.sin(Math.min(d*20,Math.PI/2)+.0)}
+ $('boardw').style.transform=`translateY(${by}px) scale(${bs*(YT?.93:1)*(1+pn*.35)})`;
+ // ---- choose pose + camera
+ let pose='idle',lt=t,keys;
+ const pc=$('pc'),ps=$('ps');let sil=0,scan=-1,scanDir=1,enterX=0,blur=0;
+ show($('grid'),false);show($('cam'),true);$('toggle').style.display='none';$('dots').style.display='none';
+ if(t<3.1){ // HOOK
+   pose='welcome';lt=t+1.2;
+   enterX=(1-eout(P(t,.15,.4)))*1300;blur=(1-P(t,.15,.4))*14*(t>.15?1:0);
+   cam=t<1.65?track([[0,...V.face],[1.65,800,740,1.1]],t):V.full;
+ }else if(t<10.3){ // S2
+   pose='idle';lt=t-3.1;
+   if(t<5.0)cam=track([[3.1,...V.full],[5.0,822,1000,.46]],t);
+   else if(t<6.9)cam=track([[5.0,...V.eyes],[6.9,795,720,1.22]],t);
+   else if(t<8.6)cam=track([[6.9,...V.bow],[8.6,1120,340,1.68]],t);
+   else cam=track([[8.6,...V.full],[10.3,822,1030,.44]],t);
+ }else if(t<16.0){ // S3 silhouette
+   pose='idle';lt=t-10.3+1;
+   cam=t<14.6?track([[10.3,...V.full],[11.6,822,1050,.42],[12.3,822,1090,.405],[14.6,822,1090,.415]],t):track([[14.6,822,1000,.52],[15.1,...V.full],[16,822,1040,.44]],t);
+   if(t>=12.3&&t<14.6){sil=1;scan=P(t,12.3,.45)}
+   if(t>=14.6&&t<15.1){sil=1;scan=1-P(t,14.6,.4)}
+ }else if(t<23.0){ // S4 bow
+   pose='idle';lt=t-16+2.3;
+   cam=track([[16.0,...V.full],[16.5,...V.bow],[19.6,1125,335,1.78],[20.3,...V.full],[23.0,822,1020,.45]],t);
+   blur=(t<16.5?Math.sin(P(t,16,.5)*Math.PI)*10:0)+(t>19.6&&t<20.3?Math.sin(P(t,19.6,.7)*Math.PI)*6:0);
+ }else if(t<30.6){ // S5 poses
+   const CUT=[23.0,23.85,24.7,25.55,26.4,27.25,28.1,28.95];const PS=['idle','happy','thinking','curious','surprised','sleepy','welcome'];
+   if(t<28.95){let k=0;for(let i=0;i<7;i++)if(t>=CUT[i])k=i;pose=PS[k];lt=t-CUT[k]+(pose=='happy'?.3:0);
+     cam=track([[CUT[k],822,1040,.47],[CUT[k]+.85,...V.full]],t);
+   }
+ }else if(t<36.95){ // S6
+   pose='welcome';lt=t-30.6;cam=track([[30.6,822,1000,.5],[31.4,...V.full]],t);
+ }else if(t<39.3){ // STOP: who is POPo?
+   pose='surprised';lt=t-36.95;cam=track([[36.95,...V.faceIn],[39.3,800,760,.9]],t);
+ }else if(t<61.45){pose='thinking';lt=t-39.3;cam=track([[39.3,800,800,.8],[40.2,...V.full]],t);
+ }else{pose='pointing';lt=t-61.45;cam=track([[61.45,822,1000,.5],[62.2,...V.full]],t);}
+ if(t>=28.95&&t<30.6){show($('grid'),true);show($('cam'),false);
+   const GP=['idle','happy','thinking','curious','surprised','sleepy','welcome','pointing'];
+   gimgs.forEach((im,i)=>{const c=3-i%4,r=Math.floor(i/4);const u=Math.max(0,back(P(t,28.95+i*.05,.4)));const z=.135*u;
+     setImg(im,src(GP[i],t-28.95+i*.37));const cx=c*225+20+112,cy=r*430+40+215;
+     im.style.transform=`translate(${cx-822*z}px,${cy-1050*z}px) scale(${Math.max(z,.0001)})`;im.style.opacity=clamp(u*2)});
+ }
+ // camera transform
+ camK=1;
+ const tr=`translate(${470-cam[0]*cam[2]+enterX}px,${460-cam[1]*cam[2]}px) scale(${cam[2]})`;
+ setImg(pc,src(pose,lt));if(sil)setImg(ps,src(pose+'_sil',lt));
+ pc.style.transform=ps.style.transform=tr;
+ pc.style.filter=blur>0.3?`blur(${blur}px)`:'none';
+ // silhouette via scan clip (silhouette above scan line)
+ if(sil){ps.style.display='block';const yy=scan*2080;ps.style.clipPath=`inset(0 0 ${2080-yy}px 0)`;}else ps.style.display='none';
+ // ---- annotations
+ const camShift=enterX; cam=[cam[0]-camShift/cam[2],cam[1],cam[2]];
+ if(t>=5.0&&t<6.9){circle(0,605,725,135,P(t,5.15,.4));circle(1,985,725,135,P(t,5.3,.4));lab(4,'چشم‌های درشت و براق',470,830,P(t,5.5,.4))}
+ if(t>=6.9&&t<8.6){circle(0,1120,345,250,P(t,7.0,.45));lab(4,'پاپیون صورتی',470,830,P(t,7.2,.4))}
+ if(t>=8.6&&t<10.3){
+   callout(0,330,200,150,90,'گوش‌ها',P(t,8.8,.5));
+   callout(1,1150,330,800,90,'پاپیون',P(t,9.0,.5));
+   callout(2,560,1560,140,660,'لباس',P(t,9.2,.5));
+   callout(3,1380,1250,820,560,'دم',P(t,9.4,.5));
+   lab(4,'شناسنامه دیداری پوپو',470,850,P(t,8.75,.45),'big');
+ }
+ if(t>=10.3&&t<16.0){$('toggle').style.display='flex';const u=back(P(t,10.6,.4));$('toggle').style.transform=`translate(-50%,0) scale(${Math.max(0,u)})`;
+   const sOn=(t>=12.35&&t<14.6);$('tgC').className=sOn?'':'on';$('tgS').className=sOn?'on':'';
+   if(t>=13.0&&t<14.7)lab(4,'قابل تشخیص ✓',470,872,P(t,13.0,.4)*(t>14.45?1-P(t,14.45,.2):1),'t big');
+ }
+ if(t>=16.5&&t<23.0){const u=P(t,16.85,.6);circle(2,1120,345,270,u,(t-16.85)*60);
+   if(t<20.3){spks.forEach((s,i)=>{const ang=i*1.6+.5,[x,y]=B(1120+Math.cos(ang)*330,345+Math.sin(ang)*300);const tw=Math.max(0,Math.sin((t-17-i*.35)*5));s.style.display=t>17?'block':'none';s.style.transform=`translate(${x-30}px,${y-30}px) scale(${tw}) rotate(${t*90}deg)`})}
+   lab(4,'پاپیون صورتی',470,780,P(t,17.3,.4)*(t<19.6?1:0),'big');
+   lab(5,'امضای بصری پوپو',470,850,P(t,20.4,.4),'t big');
+ }
+ if(t>=23.0&&t<28.95){const CUT=[23.0,23.85,24.7,25.55,26.4,27.25,28.1];const NM=['عادی','خوشحال','در حال فکر','کنجکاو','شگفت‌زده','خواب‌آلود','خوشامد'];
+   let k=0;for(let i=0;i<7;i++)if(t>=CUT[i])k=i;lab(4,NM[k],470,850,P(t,CUT[k]+.05,.3),'t big');
+   $('dots').style.display='flex';$('dots').style.transform='translate(-50%,0)';[...$('dots').children].forEach((d,i)=>d.className=i==k?'on':(i<k?'done':''));
+ }
+ // ---- S6 words
+ const WP=YT?[[1150,330],[1720,420],[1520,700]]:[[250,830],[850,620],[840,1080]];const WT=[34.3,34.85,35.55];const SLOT=YT?[[1710,560],[1460,560],[1210,560]]:[[805,1055],[555,1055],[300,1055]];const fo=P(t,36.95,.3);
+ for(let i=0;i<3;i++){const w=$('w'+i);const on=t>=WT[i]&&fo<1;show(w,on);if(!on)continue;
+  const u=elastic(P(t,WT[i],.6));const g=eio(P(t,36.1+i*.08,.6));
+  const x=lerp(WP[i][0],SLOT[i][0],g),y=lerp(WP[i][1],SLOT[i][1],g)+Math.sin((t-WT[i])*3+i)*8*(1-g);
+  w.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${u*lerp(1,.92,g)*(1+fo*.6)}) rotate(${(1-g)*(i-1)*4+fo*(i-1)*30}deg)`;w.style.opacity=1-fo}
+ for(let i=0;i<2;i++){const p=$('p'+i);const on=t>=36.55&&fo<1;show(p,on);if(on){const u=back(P(t,36.6+i*.08,.3));p.style.transform=`translate(${YT?[1585,1335][i]:[690,428][i]}px,${YT?557:1052}px) translate(-50%,-50%) scale(${Math.max(0,u)*(1-fo)})`}}
+ const fb=$('fbox');show(fb,t>=36.45&&fo<1);if(t>=36.45){const u=eout(P(t,36.45,.35));fb.style.opacity=u*(1-fo);fb.style.transform=`scaleX(${.6+.4*u})`}
+ const lg=$('logo');show(lg,false);if(t>=37.0){const u=back(P(t,37.0,.6));lg.style.opacity=clamp(P(t,37,.25));lg.style.transform=`translate(-50%,0) scale(${Math.max(0,.5+.5*u)})`}
+ endPanel(t);
+ return Promise.all(pending);
+}
+// ---------- END: giveaway panel (replaces old logo end card)
+function place(id,x,y,s,o=1,rot=0){const e=$(id);if(s<=0.001||o<=0.001){e.style.display='none';return}e.style.display='block';
+ e.style.opacity=o;e.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%) scale(${s}) rotate(${rot}deg)`}
+function pop(t,a,d=.45){return Math.max(0,back(P(t,a,d)))}
+function win(t,a,b){return t>=a&&t<b}
+function confetti(t,t0,cx,cy,spread){const d=t-t0;if(d<0||d>2.2)return false;
+ confs.forEach((c,i)=>{const a=(i*137.5)%360*Math.PI/180,v=(380+((i*53)%9)*70)*spread;
+  const x=cx+Math.cos(a)*v*d*.9,y=cy-Math.abs(Math.sin(a))*v*d*1.1+900*d*d;c.style.display='block';c.style.opacity=clamp(2.2-d);
+  c.style.transform=`translate(${x}px,${y}px) rotate(${d*600+i*40}deg) scaleY(${Math.cos(d*12+i)})`});return true}
+function endPanel(t){
+ const CX=YT?1460:540,CY=YT?500:1110;
+ document.querySelectorAll('#endp .ep').forEach(e=>e.style.display='none');$('tap').style.display='none';
+ // question marks on the board
+ qms.forEach((q,i)=>{const on=t>=37.05+i*.18;if(!on){q.style.display='none';return}q.style.display='block';
+  const u=Math.max(0,elastic(P(t,37.05+i*.18,.7)));const [x,y]=[[150,230],[800,200],[790,690]][i];
+  q.style.transform=`translate(${x}px,${y+Math.sin(t*4+i*2)*14}px) translate(-50%,-50%) scale(${u*(i==1?1.15:.85)}) rotate(${Math.sin(t*3+i)*12}deg)`});
+ let cf=false;
+ // 1) follow -> comment -> lottery
+ if(win(t,39.35,44.55)){const o=1-P(t,44.3,.25);const X=YT?300:320;
+  const tapped=t>=40.15;$('eFol').textContent=tapped?'✓ فالو شد':'+ فالو';$('eFol').style.background=tapped?'#7654E8':'#fff';$('eFol').style.color=tapped?'#fff':'#7654E8';
+  place('eFol',CX+X,CY-30,pop(t,39.4)*(1+(t>=40.15&&t<40.45?.12*Math.sin(P(t,40.15,.3)*Math.PI):0)),o);
+  place('cFol',CX+X,CY+110,pop(t,39.55),o);
+  if(t>=39.75&&t<40.5){const u=P(t,39.75,.4),v=P(t,40.15,.35);$('tap').style.display='block';
+   $('tap').style.opacity=(1-v)*clamp(u*3);$('tap').style.transform=`translate(${CX+X+60-45+(1-eout(u))*120}px,${CY-30-45+(1-eout(u))*160}px) scale(${1+v*.8})`}
+  const txt='پوپو یعنی ...؟';const n=Math.floor(clamp(P(t,40.9,.9))*txt.length);$('eCom').textContent=n<1?'...':txt.slice(0,n);
+  place('eCom',CX,CY-40,pop(t,40.6),o,Math.sin(t*3)*2);place('cCom',CX,CY+110,pop(t,40.75),o);
+  const lid=$('lid');const lo=P(t,43.0,.35);lid.setAttribute('transform',`translate(0 ${-60*eout(lo)}) rotate(${-14*eout(lo)} 30 90)`);
+  place('eGift',CX-X,CY-40,pop(t,42.55)*(1+.05*Math.sin(t*14)*(t<43?1:0)),o);place('cGift',CX-X,CY+110,pop(t,42.7),o);
+  cf=confetti(t,43.0,CX-X,CY-60,.8)||cf}
+ // 2) story + DM
+ if(win(t,44.6,48.2)){const o=1-P(t,47.95,.25);const X=YT?230:240;
+  const r=$('sring');const L=2*Math.PI*112;r.setAttribute('stroke-dasharray',`${L*eout(P(t,44.8,.7))} ${L}`);r.setAttribute('transform',`rotate(${-90+t*40} 125 125)`);
+  place('eStory',CX+X,CY-40,pop(t,44.65),o);place('cStory',CX+X,CY+125,pop(t,44.9),o);
+  const pu=P(t,46.1,.7);if(pu>0&&pu<1){const x=lerp(CX+X-80,CX-X+40,eio(pu)),y=CY-40-Math.sin(pu*Math.PI)*170;place('ePlane',x,y,1,1,-20+pu*40)}
+  place('eDM',CX-X,CY-40,pop(t,46.7),o);place('cDM',CX-X,CY+125,pop(t,46.85),o)}
+ // 3) you + your child -> next animation
+ if(win(t,48.3,53.4)){const o=1-P(t,53.1,.25);const g=eio(P(t,50.55,.5));
+  const fx=lerp(CX,CX+(YT?150:190),g),s=lerp(1,.78,g);
+  ['cardA','cardB'].forEach((id,i)=>{const u=clamp(back(P(t,48.4+i*.3,.5)));$(id).setAttribute('transform',`translate(${i?340:120} 165) scale(${Math.max(0.001,u)} ${Math.max(.001,u)}) translate(${i?-340:-120} -165)`)});
+  place('eFam',fx,CY-30,s,o);place('cFam',fx,CY+150,pop(t,49.0)*(1-g*.0),o);
+  place('eFilm',CX-(YT?250:270),CY-30,pop(t,50.6),o);place('cFilm',CX-(YT?250:270),CY+110,pop(t,50.8),o);
+  const cl=t>=50.9?Math.max(0,Math.sin(P(t,50.9,.5)*Math.PI*2)):0;$('clap').setAttribute('transform',`rotate(${-18*cl} 10 64)`)}
+ // 4) your story -> next animation
+ if(win(t,53.4,58.6)){const o=1-P(t,58.3,.25);const X=YT?260:290;
+  $('pgR').setAttribute('transform',`translate(120 0) scale(${lerp(-0.2,1,eout(P(t,53.6,.6)))} 1) translate(-120 0)`);
+  place('eBook',CX+X,CY-30,pop(t,53.5),o);place('cBook',CX+X,CY+110,pop(t,53.7),o);
+  place('eArrow',CX,CY-30,pop(t,55.0,.35),o*(.75+.25*Math.sin(t*8)));
+  place('eFilm',CX-X,CY-30,pop(t,55.3),o);place('cFilm',CX-X,CY+110,pop(t,55.5),o);
+  const cl=t>=55.6?Math.max(0,Math.sin(P(t,55.6,.5)*Math.PI*2)):0;$('clap').setAttribute('transform',`rotate(${-18*cl} 10 64)`)}
+ // 5) your page in a reel
+ if(win(t,58.6,61.45)){const o=1-P(t,61.2,.25);
+  place('ePhone',CX,CY-20,pop(t,58.65)*(YT?.95:1),o,Math.sin(t*2)*3);place('cPhone',CX,CY+(YT?150:170),pop(t,59.1),o);
+  hearts.forEach((h,i)=>{const d=t-59.3-i*.35;if(d<0||d>1.6)return;h.style.display='block';h.style.opacity=clamp(1.6-d);
+   h.style.transform=`translate(${CX+150+Math.sin(d*5+i)*30}px,${CY+80-d*260}px) translate(-50%,-50%) scale(${.6+d*.4})`})}
+ // 6) final: follow + comment
+ if(t>=61.45){const bx=YT?0:0;
+  const f=pop(t,61.5),c=pop(t,61.75);const p1=t>=62.6&&t<62.95?.1*Math.sin(P(t,62.6,.35)*Math.PI):0,p2=t>=63.75&&t<64.1?.1*Math.sin(P(t,63.75,.35)*Math.PI):0;
+  const done=t>=62.6;$('bFol').textContent=done?'✓ فالو شد':'+ فالو';
+  place('bFol',CX+bx,CY-90,f*(1+p1+.03*Math.sin(t*6)),1);place('bCom',CX+bx,CY+70,c*(1+p2+.03*Math.sin(t*6+1.5)),1);
+  for(const [t0,yy] of [[62.25,CY-90],[63.4,CY+70]]){if(t>=t0&&t<t0+.75){const u=P(t,t0,.35),v=P(t,t0+.35,.35);$('tap').style.display='block';
+   $('tap').style.opacity=(1-v)*clamp(u*3);$('tap').style.transform=`translate(${CX+120-45+(1-eout(u))*140}px,${yy-45+(1-eout(u))*150}px) scale(${1+v*.8})`}}
+  cf=confetti(t,61.5,CX,CY-40,1.1)||cf}
+ if(!cf)confs.forEach(c=>c.style.display='none');
+}
+
+window.TOTAL=TOTAL;
+window.ready=(async()=>{await document.fonts.load('900 40px V');await document.fonts.ready;
+ const L=new Image();L.src='logo-horizontal-dark.png';await L.decode();await render(0);return true})();
+</script></body></html>
